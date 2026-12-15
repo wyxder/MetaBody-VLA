@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import torch
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request, send_from_directory
 from PIL import Image
 from transformers import AutoTokenizer
 
@@ -209,6 +209,16 @@ service: Optional[ChatService] = None
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/landing")
+def landing():
+    return render_template("landing.html")
+
+
+@app.route("/assets/<path:filename>")
+def assets(filename):
+    return send_from_directory(ROOT / "assets", filename)
 
 
 @app.route("/api/status")

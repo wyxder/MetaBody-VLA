@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MetaBody（元躯）——从零构建的中文 MoE LLM、CLIP VLM 与 VLA 全链路具身智能项目。轻量 292M，单卡可训，Flow Matching 动作生成，让机器人听懂中文、看见世界、行动起来。">
+  <title>MetaBody（元躯）· 让智能长出身躯</title>
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <link rel="stylesheet" href="/static/css/landing.css">
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="page-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a class="brand" href="/landing" aria-label="MetaBody 官网">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">MetaBody<span class="brand-sub">元躯</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="官网导航">
+        <a href="#about">项目简介</a>
+        <a href="#personas">用户画像</a>
+        <a href="#features">特色功能</a>
+        <a href="#compare">竞品分析</a>
+        <a href="#testimonials">用户评价</a>
+        <a href="#pricing">会员计划</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost nav-github" href="https://github.com/wyxder/MetaBody-VLA" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary nav-cta" href="/">进入 WebUI</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> Embodied AI · 从零到一</span>
+          <h1>让智能<br><span class="gradient-text">长出身躯</span></h1>
+          <p class="hero-sub">
+            MetaBody（元躯）从零构建中文 MoE LLM、CLIP VLM 与 VLA 全链路。
+            轻量 292M，单卡可训，Flow Matching 动作生成——让机器人听懂中文、看见世界、行动起来。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/">
+              立即体验 WebUI
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/wyxder/MetaBody-VLA" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub 源码
+            </a>
+          </div>
+          <div class="hero-tags">
+            <span class="tag">MoE 270M</span>
+            <span class="tag">VLA 292M</span>
+            <span class="tag">Flow Matching</span>
+            <span class="tag">中文原生</span>
+            <span class="tag">MIT License</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="carousel" id="heroCarousel" aria-label="产品演示轮播图">
+            <div class="carousel-window">
+              <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide">
+                  <img src="/assets/vla_architecture.png" alt="MetaBody VLA 模型架构图" loading="eager">
+                  <div class="carousel-caption"><b>VLA 架构 · 292M</b><span>Action Expert + Flow Matching</span></div>
+                </div>
+                <div class="carousel-slide">
+                  <img src="/assets/demo_webui.gif" alt="MetaBody WebUI 流式对话演示" loading="lazy">
+                  <div class="carousel-caption"><b>WebUI · SSE 流式对话</b><span>LLM + VLM 双模式</span></div>
+                </div>
+                <div class="carousel-slide">
+                  <img src="/assets/train_pipeline.png" alt="MetaBody 全链路训练流程图" loading="lazy">
+                  <div class="carousel-caption"><b>全链路训练流程</b><span>Tokenizer → LLM → VLM → VLA</span></div>
+                </div>
+                <div class="carousel-slide">
+                  <img src="/assets/vla_lift.gif" alt="VLA Lift 单任务机器人操控演示" loading="lazy">
+                  <div class="carousel-caption"><b>Robosuite Lift</b><span>单任务成功率 100%</span></div>
+                </div>
+                <div class="carousel-slide">
+                  <img src="/assets/vla_libero.gif" alt="VLA LIBERO-Spatial 多任务机器人操控演示" loading="lazy">
+                  <div class="carousel-caption"><b>LIBERO-Spatial</b><span>多任务成功率 70%</span></div>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" id="carouselPrev" aria-label="上一张">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="carousel-btn next" id="carouselNext" aria-label="下一张">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="轮播图指示器"></div>
+          </div>
+
+          <div class="floating-card fc-1">
+            <span class="fc-label">MoE 语言基座</span>
+            <b>270M · 4 Experts</b>
+          </div>
+          <div class="floating-card fc-2">
+            <span class="fc-label">动作生成</span>
+            <b>10 步二阶 ODE</b>
+          </div>
+          <div class="floating-card fc-3">
+            <span class="fc-label">开源许可</span>
+            <b>MIT · 全链路</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-stats reveal">
+        <div class="stat">
+          <div class="stat-num"><span data-count="270" data-suffix="M">0</span></div>
+          <div class="stat-label">LLM 参数量</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span data-count="292" data-suffix="M">0</span></div>
+          <div class="stat-label">VLA 参数量</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span data-count="100" data-suffix="%">0</span></div>
+          <div class="stat-label">Lift 单任务成功率</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span data-count="70" data-suffix="%">0</span></div>
+          <div class="stat-label">LIBERO-Spatial 成功率</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Tokenizer</span><i>✦</i><span>MoE 270M</span><i>✦</i><span>CLIP VLM</span><i>✦</i><span>VLA 292M</span><i>✦</i><span>Flow Matching</span><i>✦</i><span>Action Expert</span><i>✦</i><span>Robosuite</span><i>✦</i><span>LIBERO</span><i>✦</i><span>LoRA</span><i>✦</i><span>SSE 流式</span><i>✦</i><span>MIT License</span><i>✦</i><span>中文原生</span><i>✦</i>
+        <span>Tokenizer</span><i>✦</i><span>MoE 270M</span><i>✦</i><span>CLIP VLM</span><i>✦</i><span>VLA 292M</span><i>✦</i><span>Flow Matching</span><i>✦</i><span>Action Expert</span><i>✦</i><span>Robosuite</span><i>✦</i><span>LIBERO</span><i>✦</i><span>LoRA</span><i>✦</i><span>SSE 流式</span><i>✦</i><span>MIT License</span><i>✦</i><span>中文原生</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">01 · ABOUT</span>
+          <h2 class="section-title">从一行 Tokenizer<br>到一台会行动的机器人</h2>
+          <p class="section-sub">MetaBody（元躯）是一个完全从零构建的中文 LLM / VLM / VLA 全栈项目，用一套代码走完具身智能的完整链路。</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>
+              MetaBody（元躯）覆盖 <b>Tokenizer 训练 → 语言模型预训练 → 多阶段 SFT → LoRA 微调 → 图文多模态扩展 → 机器人端到端操控</b> 的完整技术链路。
+              项目不依赖任何第三方训练框架，模型结构、训练管线与推理服务均基于 PyTorch 原生实现。
+            </p>
+            <p>
+              以 <b>270M LLM + 292M VLA</b> 的轻量规模，在单张 A100 上即可完成训练与闭环评测；
+              同时提供 Flask + SSE 的 WebUI，让语言对话、图文理解与机器人演示触手可及。
+            </p>
+            <div class="flow-pills">
+              <span>Tokenizer</span><i>→</i><span>LLM 预训练</span><i>→</i><span>SFT</span><i>→</i><span>LoRA</span><i>→</i><span>VLM</span><i>→</i><span>VLA</span>
+            </div>
+          </div>
+
+          <div class="about-highlights reveal">
+            <div class="highlight-card">
+              <div class="highlight-icon">🧬</div>
+              <div><h3>从零构建</h3><p>Tokenizer、模型结构、训练循环全部手写，没有黑盒。</p></div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">🔗</div>
+              <div><h3>全链路开源</h3><p>从文本到多模态再到机器人动作，一站式读懂具身智能。</p></div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">⚡</div>
+              <div><h3>轻量可复现</h3><p>270M / 292M 规模，单卡训练，MIT 许可自由使用。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-gallery reveal">
+          <figure>
+            <img src="/assets/demo_vlm_0.jpg" alt="MetaBody VLM 图像问答示例：苹果" loading="lazy">
+            <figcaption><b>VLM · 图像问答</b><span>“他在想些什么？”</span></figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/demo_vlm_beach.jpg" alt="MetaBody VLM 场景描述示例：海滩" loading="lazy">
+            <figcaption><b>VLM · 场景描述</b><span>细节丰富的中文描述</span></figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/demo_vlm_8.jpg" alt="MetaBody VLM 餐桌理解示例" loading="lazy">
+            <figcaption><b>VLM · 细节理解</b><span>物体与关系识别</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERSONAS ============ -->
+    <section class="section section-alt" id="personas">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">02 · PERSONAS</span>
+          <h2 class="section-title">谁在使用 MetaBody</h2>
+          <p class="section-sub">无论你是刚入门的学生，还是正在打磨具身智能产品的工程师，都能在这套代码里找到自己的入口。</p>
+        </div>
+
+        <div class="persona-grid">
+          <article class="persona-card tilt reveal">
+            <div class="persona-icon">🎓</div>
+            <h3>AI 学习者 · 学生</h3>
+            <p>想系统理解 LLM → VLM → VLA 的完整链路，从源码级别搭建知识体系。</p>
+            <div class="persona-tags"><span>源码学习</span><span>课程设计</span><span>实验复现</span></div>
+          </article>
+          <article class="persona-card tilt reveal">
+            <div class="persona-icon">🧪</div>
+            <h3>具身智能研究者</h3>
+            <p>需要一个结构清晰、可修改的轻量 VLA baseline，快速验证新想法。</p>
+            <div class="persona-tags"><span>VLA Baseline</span><span>Flow Matching</span><span>消融实验</span></div>
+          </article>
+          <article class="persona-card tilt reveal">
+            <div class="persona-icon">🤖</div>
+            <h3>机器人算法工程师</h3>
+            <p>希望用中文指令驱动机器人完成抓取、放置等任务，降低适配成本。</p>
+            <div class="persona-tags"><span>机械臂</span><span>中文指令</span><span>抓取操控</span></div>
+          </article>
+          <article class="persona-card tilt reveal">
+            <div class="persona-icon">🏫</div>
+            <h3>高校 · 实验室</h3>
+            <p>寻找低成本、可私有化部署的教学与科研平台，快速搭建实验环境。</p>
+            <div class="persona-tags"><span>教学平台</span><span>私有部署</span><span>科研实验</span></div>
+          </article>
+          <article class="persona-card tilt reveal">
+            <div class="persona-icon">🚀</div>
+            <h3>独立开发者</h3>
+            <p>想在单卡环境快速训练、微调并演示一个具身智能项目。</p>
+            <div class="persona-tags"><span>单卡训练</span><span>LoRA 微调</span><span>WebUI 演示</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">03 · FEATURES</span>
+          <h2 class="section-title">全链路能力，<br>一次到位</h2>
+          <p class="section-sub">从语言理解到动作生成，每一个模块都能单独学习、替换与扩展。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card tilt reveal">
+            <div class="feature-icon">🧠</div>
+            <h3>MoE 语言基座</h3>
+            <p>2 Dense + 10 MoE Block，4 路由专家 top-2 + 1 共享专家，中文 BPE 词表 9600。</p>
+            <span class="feature-metric">270M 参数</span>
+          </article>
+          <article class="feature-card tilt reveal">
+            <div class="feature-icon">👁️</div>
+            <h3>CLIP 多模态理解</h3>
+            <p>冻结 CLIP ViT-B/16 + VisionProj，196 个视觉 token 注入文本序列。</p>
+            <span class="feature-metric">图文问答</span>
+          </article>
+          <article class="feature-card tilt reveal">
+            <div class="feature-icon">🤖</div>
+            <h3>VLA 动作专家</h3>
+            <p>3 层 Action Expert，Cross / Self Attention 融合视觉、语言与本体感觉。</p>
+            <span class="feature-metric">292M 参数</span>
+          </article>
+          <article class="feature-card tilt reveal">
+            <div class="feature-icon">🌊</div>
+            <h3>Flow Matching</h3>
+            <p>10 步二阶 midpoint ODE + CFG guidance 1.5，一次输出 16 × 7 动作块。</p>
+            <span class="feature-metric">10 步采样</span>
+          </article>
+          <article class="feature-card tilt reveal">
+            <div class="feature-icon">🧩</div>
+            <h3>LoRA 非侵入微调</h3>
+            <p>通过 forward hook 注入低秩旁路，支持 attach / detach / merge，rank 16。</p>
+            <span class="feature-metric">参数高效</span>
+          </article>
+          <article class="feature-card tilt reveal">
+            <div class="feature-icon">🕹️</div>
+            <h3>双仿真闭环评测</h3>
+            <p>Robosuite + LIBERO-Spatial 完整评测脚本，Lift 100%、多任务 70%。</p>
+            <span class="feature-metric">闭环评测</span>
+          </article>
+          <article class="feature-card tilt reveal">
+            <div class="feature-icon">🌐</div>
+            <h3>Flask + SSE WebUI</h3>
+            <p>LLM / VLM 双模式，逐 token 流式输出，支持图片上传与参数调节。</p>
+            <span class="feature-metric">实时流式</span>
+          </article>
+          <article class="feature-card tilt reveal">
+            <div class="feature-icon">📦</div>
+            <h3>全链路工程</h3>
+            <p>57 个 Python 文件，Tokenizer → 预训练 → SFT → LoRA → VLM → VLA 全流程脚本。</p>
+            <span class="feature-metric">MIT 开源</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="section section-alt" id="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">04 · COMPARE</span>
+          <h2 class="section-title">为什么选择 MetaBody</h2>
+          <p class="section-sub">市面上有强大的竞品，但很少有项目像 MetaBody 一样，把「从零到具身」的全链路摊开给你看。</p>
+        </div>
+
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th class="col-highlight">MetaBody（元躯）</th>
+                <th>SmolVLA</th>
+                <th>OpenVLA</th>
+                <th>π₀</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>模型规模</td>
+                <td class="col-highlight"><span class="yes">✅</span> 292M，轻量易部署</td>
+                <td><span class="part">⚠️</span> 450M</td>
+                <td><span class="no">❌</span> 7B 级，显存门槛高</td>
+                <td><span class="part">⚠️</span> 未公开大模型</td>
+              </tr>
+              <tr>
+                <td>全链路开源</td>
+                <td class="col-highlight"><span class="yes">✅</span> Tokenizer → LLM → VLM → VLA</td>
+                <td><span class="no">❌</span> 以训练 / 推理组件为主</td>
+                <td><span class="no">❌</span> 以模型权重与评测为主</td>
+                <td><span class="no">❌</span> 核心实现未完全开放</td>
+              </tr>
+              <tr>
+                <td>中文原生支持</td>
+                <td class="col-highlight"><span class="yes">✅</span> 中文语料 + 中文指令</td>
+                <td><span class="no">❌</span> 以英文为主</td>
+                <td><span class="no">❌</span> 以英文为主</td>
+                <td><span class="part">⚠️</span> 中文能力有限</td>
+              </tr>
+              <tr>
+                <td>单卡训练成本</td>
+                <td class="col-highlight"><span class="yes">✅</span> 1 × A100 可训练</td>
+                <td><span class="yes">✅</span> 消费级 GPU 可运行</td>
+                <td><span class="no">❌</span> 多卡 / 大显存需求</td>
+                <td><span class="no">❌</span> 大规模训练集群</td>
+              </tr>
+              <tr>
+                <td>动作生成方式</td>
+                <td class="col-highlight"><span class="yes">✅</span> Flow Matching + Action Expert</td>
+                <td><span class="yes">✅</span> Flow Matching</td>
+                <td><span class="part">⚠️</span> 自回归动作 Token</td>
+                <td><span class="yes">✅</span> Flow Matching</td>
+              </tr>
+              <tr>
+                <td>可视化 WebUI</td>
+                <td class="col-highlight"><span class="yes">✅</span> 内置 Flask + SSE</td>
+                <td><span class="part">⚠️</span> 依赖 LeRobot 生态工具</td>
+                <td><span class="no">❌</span> 无官方 WebUI</td>
+                <td><span class="part">⚠️</span> 闭源工具链</td>
+              </tr>
+              <tr>
+                <td>教学友好度</td>
+                <td class="col-highlight"><span class="yes">✅</span> 57 个 Python 文件，结构清晰</td>
+                <td><span class="part">⚠️</span> 依赖生态较重</td>
+                <td><span class="no">❌</span> 体量大，门槛高</td>
+                <td><span class="no">❌</span> 难以完整复现</td>
+              </tr>
+              <tr>
+                <td>许可协议</td>
+                <td class="col-highlight"><span class="yes">✅</span> MIT，可商用</td>
+                <td><span class="part">⚠️</span> 以官方为准</td>
+                <td><span class="part">⚠️</span> 以官方为准</td>
+                <td><span class="no">❌</span> 闭源</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-mobile-hint">← 左右滑动查看完整对比 →</p>
+        <p class="table-note reveal">
+          <span class="yes">✅</span> 原生支持或明显优势　<span class="part">⚠️</span> 部分支持 / 需额外集成　<span class="no">❌</span> 不提供或成本较高。
+          竞品信息基于公开资料与项目 README 整理，具体能力与许可请以各官方发布为准。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">05 · VOICES</span>
+          <h2 class="section-title">开发者怎么说</h2>
+          <p class="section-sub">来自社区与学习者的反馈示例，看看他们如何评价 MetaBody。</p>
+        </div>
+      </div>
+
+      <div class="testimonial-rows reveal">
+        <div class="testimonial-track">
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-a">张</span><div><b>张同学</b><span>AI 方向研究生</span></div><span class="stars">★★★★★</span></div>
+            <p>“把 Tokenizer 到 VLA 的每一层都摊开写清楚，读源码比看论文直观多了。”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-b">李</span><div><b>李老师</b><span>高校实验室</span></div><span class="stars">★★★★★</span></div>
+            <p>“292M 的 VLA 在单张 A100 跑通，实验室的复现成本一下就降下来了。”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-c">王</span><div><b>王工</b><span>机器人算法工程师</span></div><span class="stars">★★★★★</span></div>
+            <p>“Action Expert 和 Flow Matching 的实现很干净，拿来当入门 baseline 正合适。”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-d">陈</span><div><b>陈同学</b><span>具身智能方向</span></div><span class="stars">★★★★☆</span></div>
+            <p>“中文语料 + 中文指令的组合，做国内机器人 demo 省掉大量适配工作。”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-e">刘</span><div><b>刘工</b><span>独立开发者</span></div><span class="stars">★★★★★</span></div>
+            <p>“WebUI 直接 SSE 流式对话，给客户演示非常直观。”</p>
+          </article>
+        </div>
+        <div class="testimonial-track reverse">
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-e">赵</span><div><b>赵同学</b><span>算法实习生</span></div><span class="stars">★★★★★</span></div>
+            <p>“代码结构比想象中好读，VLA 部分拆得很细，适合边读边改。”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-b">周</span><div><b>周工</b><span>机器人创业团队</span></div><span class="stars">★★★★☆</span></div>
+            <p>“从 LLM 到 VLA 的模块划分很清楚，做私有化改造的起点很棒。”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-c">孙</span><div><b>孙老师</b><span>高职院校</span></div><span class="stars">★★★★★</span></div>
+            <p>“拿来做课程设计正好，学生能完整跑通训练和推理流程。”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-a">吴</span><div><b>吴同学</b><span>计算机视觉方向</span></div><span class="stars">★★★★★</span></div>
+            <p>“VLM 的视觉 token 注入思路写得很直白，比啃论文快多了。”</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-top"><span class="avatar avatar-d">郑</span><div><b>郑工</b><span>具身智能算法</span></div><span class="stars">★★★★☆</span></div>
+            <p>“Flow Matching 采样和 ActionChunkExecutor 的实现值得参考。”</p>
+          </article>
+        </div>
+      </div>
+      <p class="testimonial-note">以上为社区反馈示例，用于展示页面效果。</p>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">06 · PRICING</span>
+          <h2 class="section-title">会员计划</h2>
+          <p class="section-sub">开源版永久免费；需要更专业的支持与私有化能力时，选择适合你的计划。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <div class="plan-name">开源版</div>
+            <div class="price"><small>¥</small>0<span>/ 永久</span></div>
+            <p class="plan-desc">适合个人学习、课程设计与开源贡献。</p>
+            <ul class="plan-list">
+              <li>完整源码与 MIT 商用许可</li>
+              <li>全链路文档与训练脚本</li>
+              <li>WebUI 本地部署</li>
+              <li>社区 Issue 支持</li>
+            </ul>
+            <a class="btn btn-ghost plan-btn" href="/">开始使用</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <span class="plan-badge">最受欢迎</span>
+            <div class="plan-name">专业版</div>
+            <div class="price"><small>¥</small>39<span>/ 月</span></div>
+            <p class="plan-desc">适合独立开发者与小型团队快速落地。</p>
+            <ul class="plan-list">
+              <li>开源版全部权益</li>
+              <li>优先 Issue / 邮件支持</li>
+              <li>私有化部署脚本与指南</li>
+              <li>LoRA 微调模板与实战案例</li>
+              <li>新版权重优先体验</li>
+            </ul>
+            <a class="btn btn-primary plan-btn" href="/">升级 Pro</a>
+          </article>
+
+          <article class="price-card reveal">
+            <div class="plan-name">团队版</div>
+            <div class="price"><small>¥</small>299<span>/ 月</span></div>
+            <p class="plan-desc">适合实验室、创业团队与企业研发部门。</p>
+            <ul class="plan-list">
+              <li>专业版全部权益</li>
+              <li>5 个团队席位</li>
+              <li>私有化部署一对一指导</li>
+              <li>定制训练与数据管线支持</li>
+              <li>季度技术评审</li>
+            </ul>
+            <a class="btn btn-ghost plan-btn" href="https://github.com/wyxder/MetaBody-VLA/issues" target="_blank" rel="noopener">联系我们</a>
+          </article>
+        </div>
+        <p class="pricing-note">内测展示价格，最终以正式发布方案为准。</p>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="section-index">READY TO BUILD?</span>
+          <h2>现在，让机器人<br><span class="gradient-text">拥有身体与灵魂</span></h2>
+          <p>开源、轻量、可复现。打开 WebUI，或克隆源码开始你的第一段具身智能旅程。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="/">进入 WebUI</a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/wyxder/MetaBody-VLA" target="_blank" rel="noopener">查看 GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/landing">
+          <span class="brand-mark">M</span>
+          <span class="brand-name">MetaBody<span class="brand-sub">元躯</span></span>
+        </a>
+        <p>从零构建的中文 LLM / VLM / VLA 具身智能全栈项目。</p>
+      </div>
+      <div class="footer-col">
+        <b>产品</b>
+        <a href="/">WebUI 体验</a>
+        <a href="https://github.com/wyxder/MetaBody-VLA" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="#features">特色功能</a>
+        <a href="#pricing">会员计划</a>
+      </div>
+      <div class="footer-col">
+        <b>资源</b>
+        <a href="https://huggingface.co/mozihe/moxin" target="_blank" rel="noopener">模型权重</a>
+        <a href="https://github.com/wyxder/MetaBody-VLA/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://github.com/wyxder/MetaBody-VLA/blob/main/README.md" target="_blank" rel="noopener">项目文档</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 MetaBody（元躯）· Built with ❤️ for Embodied AI</span>
+      <span>LLM · VLM · VLA · Flow Matching</span>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="/static/js/landing.js"></script>
+</body>
+</html>
