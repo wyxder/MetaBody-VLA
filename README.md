@@ -9,11 +9,26 @@
 
 ## 📋 项目简介
 
-![Python](assets/badges/python.svg)
+![LLM](assets/badges/llm.svg)
+![VLM](assets/badges/vlm.svg)
+![VLA](assets/badges/vla.svg)
 ![PyTorch](assets/badges/pytorch.svg)
 ![Transformers](assets/badges/transformers.svg)
+![Tokenizers](assets/badges/tokenizers.svg)
+![HuggingFace](assets/badges/huggingface.svg)
+![NumPy](assets/badges/numpy.svg)
+![Pandas](assets/badges/pandas.svg)
+![PyArrow](assets/badges/pyarrow.svg)
+![h5py](assets/badges/h5py.svg)
+![OpenCV](assets/badges/opencv.svg)
+![Robosuite](assets/badges/robosuite.svg)
+![LIBERO](assets/badges/libero.svg)
+![Python](assets/badges/python.svg)
 ![Flask](assets/badges/flask.svg)
+![SSE](assets/badges/sse.svg)
 ![JavaScript](assets/badges/javascript.svg)
+![HTML](assets/badges/html5.svg)
+![CSS](assets/badges/css3.svg)
 ![License](assets/badges/license.svg)
 
 MoXin（墨心）是一个**完全从零构建**的中文大语言模型（LLM）、多模态视觉语言模型（VLM）与视觉语言动作模型（VLA）项目。
