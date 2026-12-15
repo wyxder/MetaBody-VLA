@@ -1,8 +1,8 @@
 from transformers import PretrainedConfig
 
 
-class MoXinConfig(PretrainedConfig):
-    model_type = "moxin"
+class MetaBodyConfig(PretrainedConfig):
+    model_type = "metabody"
 
     def __init__(
             self,

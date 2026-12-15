@@ -6,8 +6,8 @@ import torch
 from PIL import Image
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
-from model.moxin_vla_model import MoXinVLA
+from config.metabody_config import MetaBodyConfig
+from model.metabody_vla_model import MetaBodyVLA
 from model.utils import image2tensor
 
 ROBOSUITE_TASKS = {"lift": "Lift"}
@@ -93,8 +93,8 @@ def load_vla_model(checkpoint, norm_stats_path, device, action_chunk_size=16):
     if not os.path.exists(norm_stats_path):
         raise FileNotFoundError(f"Normalization stats not found: {norm_stats_path}")
 
-    tokenizer = AutoTokenizer.from_pretrained('tokenizer/moxin_tokenizer')
-    model = MoXinVLA(MoXinConfig(), action_chunk_size=action_chunk_size)
+    tokenizer = AutoTokenizer.from_pretrained('tokenizer/metabody_tokenizer')
+    model = MetaBodyVLA(MetaBodyConfig(), action_chunk_size=action_chunk_size)
     state_dict = torch.load(checkpoint, map_location=device)
     model.load_state_dict(state_dict, strict=False)
     model = model.to(device).eval()

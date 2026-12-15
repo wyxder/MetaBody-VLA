@@ -1,5 +1,5 @@
-from config.moxin_config import MoXinConfig
-from model.moxin_model import MoXinModel
+from config.metabody_config import MetaBodyConfig
+from model.metabody_model import MetaBodyModel
 from model.nn.vision_proj import VisionProj
 from model.nn.moe_block import MOEBlock
 from model.utils import image2tensor
@@ -11,14 +11,14 @@ import torch
 warnings.filterwarnings('ignore')
 
 
-class MoXinVLM(MoXinModel):
-    config_class = MoXinConfig
+class MetaBodyVLM(MetaBodyModel):
+    config_class = MetaBodyConfig
     _image_token_id = None
 
-    def __init__(self, params: MoXinConfig = None, image_special_token: str = None, image_ids: List[int] = None):
+    def __init__(self, params: MetaBodyConfig = None, image_special_token: str = None, image_ids: List[int] = None):
         super().__init__(params)
         if not params:
-            params = MoXinConfig()
+            params = MetaBodyConfig()
         self.params = params
         self.vision_encoder, self.processor = self.__class__.get_vision_model()
         self.vision_proj = VisionProj(lm_dim=params.dim)
@@ -26,7 +26,7 @@ class MoXinVLM(MoXinModel):
         self.image_ids = image_ids or [self._get_image_token_id()] * 196
 
     @classmethod
-    def _get_image_token_id(cls, tokenizer_path='tokenizer/moxin_tokenizer'):
+    def _get_image_token_id(cls, tokenizer_path='tokenizer/metabody_tokenizer'):
         if cls._image_token_id is None:
             tokenizer = AutoTokenizer.from_pretrained(tokenizer_path)
             cls._image_token_id = tokenizer('@', add_special_tokens=False).input_ids[0]
@@ -94,7 +94,7 @@ class MoXinVLM(MoXinModel):
                 pixel_tensors = pixel_tensors.squeeze(2)
             bs, num, c, im_h, im_w = pixel_tensors.shape
             vision_tensors = torch.stack([
-                MoXinVLM.get_image_embeddings(pixel_tensors[:, i, :, :, :], self.vision_encoder)
+                MetaBodyVLM.get_image_embeddings(pixel_tensors[:, i, :, :, :], self.vision_encoder)
                 for i in range(num)
             ], dim=1)
             h = self.count_vision_proj(tokens=input_ids, h=h, vision_tensors=vision_tensors, seqlen=input_ids.shape[1])

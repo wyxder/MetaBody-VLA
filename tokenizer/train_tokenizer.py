@@ -23,7 +23,7 @@ def train_tokenizer():
     tokenizer.decoder = decoders.ByteLevel()
     for tok in special_tokens:
         assert tokenizer.token_to_id(tok) is not None, f"Missing token: {tok}"
-    tokenizer_dir = "tokenizer/moxin_tokenizer"
+    tokenizer_dir = "tokenizer/metabody_tokenizer"
     os.makedirs(tokenizer_dir, exist_ok=True)
     tokenizer.save(os.path.join(tokenizer_dir, "tokenizer.json"))
     tokenizer.model.save(tokenizer_dir)
@@ -52,18 +52,18 @@ def train_tokenizer():
         "spaces_between_special_tokens": False,
         "tokenizer_class": "PreTrainedTokenizerFast",
         "unk_token": "<|unk|>",
-        "chat_template": "{% if messages[0]['role'] == 'system' %}{{'<|start|><|system|>' + messages[0]['content'] + '<|end|>' }}{% else %}{{'<|start|><|system|>你是 墨心，是一个人工智能助手。<|end|>'}}{% endif %}{% for message in messages %}{% if message['role'] == 'user' %}{{ '<|start|><|user|>' + message['content'] +'<|end|>' }}{% elif message['role'] == 'assistant' %}{{ '<|start|><|assistant|>' + message['content'] +'<|end|>' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|start|><|assistant|>' }}{% endif %}"
+        "chat_template": "{% if messages[0]['role'] == 'system' %}{{'<|start|><|system|>' + messages[0]['content'] + '<|end|>' }}{% else %}{{'<|start|><|system|>你是 元躯，是一个人工智能助手。<|end|>'}}{% endif %}{% for message in messages %}{% if message['role'] == 'user' %}{{ '<|start|><|user|>' + message['content'] +'<|end|>' }}{% elif message['role'] == 'assistant' %}{{ '<|start|><|assistant|>' + message['content'] +'<|end|>' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|start|><|assistant|>' }}{% endif %}"
     }
     with open(os.path.join(tokenizer_dir, "tokenizer_config.json"), "w", encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False, indent=4)
 
 
 def eval_tokenizer():
-    tokenizer = AutoTokenizer.from_pretrained("tokenizer/moxin_tokenizer")
+    tokenizer = AutoTokenizer.from_pretrained("tokenizer/metabody_tokenizer")
     messages = [
-        {"role": "system", "content": "你是 moxin，是一个人工智能助手。"},
+        {"role": "system", "content": "你是 metabody，是一个人工智能助手。"},
         {"role": "user", "content": "你叫什么？"},
-        {"role": "assistant", "content": "知道还问，我叫 moxin"}
+        {"role": "assistant", "content": "知道还问，我叫 metabody"}
     ]
     prompt = tokenizer.apply_chat_template(messages, tokenize=False)
     print("Prompt 模板：\n" + prompt)

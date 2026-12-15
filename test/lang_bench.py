@@ -1,5 +1,5 @@
 """
-Chinese language ability benchmark for MoXin models.
+Chinese language ability benchmark for MetaBody models.
 
 Measures:
   1. Perplexity on Chinese text passages (lower = better language modeling)
@@ -7,7 +7,7 @@ Measures:
 
 Usage:
     python -u -m test.lang_bench --ckpt_name sft02.pth
-    python -u -m test.lang_bench --ckpt_name sft02.pth --lora_path out/moxin-lora.pt
+    python -u -m test.lang_bench --ckpt_name sft02.pth --lora_path out/metabody-lora.pt
     python -u -m test.lang_bench --ckpt_name sft02.pth --text_file my_corpus.txt
 """
 
@@ -26,9 +26,9 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from model.lora import LoRAInjector, find_linear_targets
-from model.moxin_model import MoXinModel
+from model.metabody_model import MetaBodyModel
 
 # ---------------------------------------------------------------------------
 # Built-in Chinese passages for perplexity evaluation (diverse domains)
@@ -103,8 +103,8 @@ GEN_PROMPTS = [
 
 
 def load_model(args):
-    config = MoXinConfig()
-    tokenizer = AutoTokenizer.from_pretrained("tokenizer/moxin_tokenizer")
+    config = MetaBodyConfig()
+    tokenizer = AutoTokenizer.from_pretrained("tokenizer/metabody_tokenizer")
 
     checkpoint = Path(args.out_dir) / args.ckpt_name
     if not checkpoint.is_file():
@@ -112,7 +112,7 @@ def load_model(args):
         sys.exit(1)
 
     state_dict = torch.load(checkpoint, map_location="cpu")
-    model = MoXinModel(config)
+    model = MetaBodyModel(config)
     filtered = {k: v for k, v in state_dict.items() if "mask" not in k}
     model.load_state_dict(filtered, strict=False)
 
@@ -322,7 +322,7 @@ def run_eval(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Language Ability Benchmark for MoXin")
+    parser = argparse.ArgumentParser(description="Language Ability Benchmark for MetaBody")
     parser.add_argument("--out_dir", default="out", type=str)
     parser.add_argument("--ckpt_name", default="sft02.pth", type=str)
     parser.add_argument("--lora_path", default=None, type=str)

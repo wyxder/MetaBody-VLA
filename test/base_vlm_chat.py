@@ -4,12 +4,12 @@ from pathlib import Path
 import torch
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
-from model.moxin_vlm_model import MoXinVLM
+from config.metabody_config import MetaBodyConfig
+from model.metabody_vlm_model import MetaBodyVLM
 
 
 class BaseVLMChatCLI:
-    description = "Chat with MoXin-V"
+    description = "Chat with MetaBody-V"
 
     def __init__(self):
         self.parser = argparse.ArgumentParser(description=self.description)
@@ -17,8 +17,8 @@ class BaseVLMChatCLI:
         self.add_arguments(self.parser)
         self.args = self.parser.parse_args()
         self.device = torch.device(self.args.device)
-        self.config = MoXinConfig()
-        self.tokenizer = AutoTokenizer.from_pretrained('tokenizer/moxin_tokenizer')
+        self.config = MetaBodyConfig()
+        self.tokenizer = AutoTokenizer.from_pretrained('tokenizer/metabody_tokenizer')
         self.model = self._load_model().eval().to(self.device)
         self.vision_model = self.model.vision_encoder.to(self.device)
         self.preprocess = self.model.processor
@@ -41,7 +41,7 @@ class BaseVLMChatCLI:
     def _load_model(self):
         checkpoint = self.get_checkpoint_path()
         state_dict = torch.load(checkpoint, map_location=self.device)
-        model = MoXinVLM(self.config)
+        model = MetaBodyVLM(self.config)
         filtered_state = {k: v for k, v in state_dict.items() if 'mask' not in k}
         model.load_state_dict(filtered_state, strict=False)
         return model
@@ -50,7 +50,7 @@ class BaseVLMChatCLI:
         raise NotImplementedError
 
     def get_pixel_tensors(self, image):
-        return MoXinVLM.image2tensor(image, self.preprocess).to(self.device).unsqueeze(0)
+        return MetaBodyVLM.image2tensor(image, self.preprocess).to(self.device).unsqueeze(0)
 
     def on_stream_start(self):
         pass

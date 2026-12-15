@@ -1,12 +1,12 @@
 import torch
 from torch import nn
 import torch.nn.functional as F
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 import math
 
 
 class MoEGate(nn.Module):
-    def __init__(self, args: MoXinConfig):
+    def __init__(self, args: MetaBodyConfig):
         super().__init__()
         self.num_experts_per_tok = args.num_experts_per_tok
         self.num_experts = args.num_experts

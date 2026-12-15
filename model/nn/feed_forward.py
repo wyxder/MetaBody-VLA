@@ -1,10 +1,10 @@
 import torch.nn as nn
 import torch.nn.functional as F
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 
 
 class FeedForward(nn.Module):
-    def __init__(self, cfg: MoXinConfig):
+    def __init__(self, cfg: MetaBodyConfig):
         super().__init__()
         self.up_gate = nn.Linear(cfg.dim, 2 * cfg.hidden_dim, bias=False)
         self.down = nn.Linear(cfg.hidden_dim, cfg.dim, bias=False)

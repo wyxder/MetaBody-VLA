@@ -4,12 +4,12 @@ from pathlib import Path
 import torch
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
-from model.moxin_model import MoXinModel
+from config.metabody_config import MetaBodyConfig
+from model.metabody_model import MetaBodyModel
 
 
 class BaseChatCLI:
-    description = "Chat with MoXin"
+    description = "Chat with MetaBody"
 
     def __init__(self):
         self.parser = argparse.ArgumentParser(description=self.description)
@@ -17,8 +17,8 @@ class BaseChatCLI:
         self.add_arguments(self.parser)
         self.args = self.parser.parse_args()
         self.device = torch.device(self.args.device)
-        self.config = MoXinConfig()
-        self.tokenizer = AutoTokenizer.from_pretrained('tokenizer/moxin_tokenizer')
+        self.config = MetaBodyConfig()
+        self.tokenizer = AutoTokenizer.from_pretrained('tokenizer/metabody_tokenizer')
         self.model = self._load_model().eval().to(self.device)
 
     def _add_common_args(self, parser):
@@ -39,7 +39,7 @@ class BaseChatCLI:
     def _load_model(self):
         checkpoint = self.get_checkpoint_path()
         state_dict = torch.load(checkpoint, map_location=self.device)
-        model = MoXinModel(self.config)
+        model = MetaBodyModel(self.config)
         filtered_state = {k: v for k, v in state_dict.items() if 'mask' not in k}
         model.load_state_dict(filtered_state, strict=True)
         return model

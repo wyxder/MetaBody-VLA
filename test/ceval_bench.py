@@ -1,5 +1,5 @@
 """
-C-Eval benchmark for MoXin models.
+C-Eval benchmark for MetaBody models.
 
 Evaluates on the C-Eval val set (52 subjects) using next-token logits
 over A/B/C/D. Supports base SFT model and LoRA-augmented model.
@@ -9,7 +9,7 @@ Usage:
     python -m test.ceval_bench --ckpt_name sft02.pth
 
     # LoRA model
-    python -m test.ceval_bench --ckpt_name sft02.pth --lora_path out/moxin-lora.pt
+    python -m test.ceval_bench --ckpt_name sft02.pth --lora_path out/metabody-lora.pt
 
     # With few-shot
     python -m test.ceval_bench --ckpt_name sft02.pth --few_shot 5
@@ -30,9 +30,9 @@ import pandas as pd
 from huggingface_hub import hf_hub_download
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from model.lora import LoRAInjector, find_linear_targets
-from model.moxin_model import MoXinModel
+from model.metabody_model import MetaBodyModel
 
 CATEGORY_MAP = {
     "STEM": [
@@ -95,8 +95,8 @@ def build_prompt(subject_name, row, dev_rows=None, few_shot=0):
 
 
 def load_model(args):
-    config = MoXinConfig()
-    tokenizer = AutoTokenizer.from_pretrained("tokenizer/moxin_tokenizer")
+    config = MetaBodyConfig()
+    tokenizer = AutoTokenizer.from_pretrained("tokenizer/metabody_tokenizer")
 
     checkpoint = Path(args.out_dir) / args.ckpt_name
     if not checkpoint.is_file():
@@ -104,7 +104,7 @@ def load_model(args):
         sys.exit(1)
 
     state_dict = torch.load(checkpoint, map_location="cpu")
-    model = MoXinModel(config)
+    model = MetaBodyModel(config)
     filtered = {k: v for k, v in state_dict.items() if "mask" not in k}
     model.load_state_dict(filtered, strict=False)
 
@@ -293,7 +293,7 @@ def run_eval(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="C-Eval Benchmark for MoXin")
+    parser = argparse.ArgumentParser(description="C-Eval Benchmark for MetaBody")
     parser.add_argument("--out_dir", default="out", type=str)
     parser.add_argument("--ckpt_name", default="sft02.pth", type=str)
     parser.add_argument("--lora_path", default=None, type=str)

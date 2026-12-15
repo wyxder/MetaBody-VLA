@@ -2,18 +2,18 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 from transformers import PreTrainedModel
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from model.nn.moe_block import MOEBlock
 from model.nn.rms_normal import RMSNorm
 from model.utils import get_rope_angles
 from model.nn.block import Block
 
 
-class MoXinModel(PreTrainedModel):
-    config_class = MoXinConfig
+class MetaBodyModel(PreTrainedModel):
+    config_class = MetaBodyConfig
 
-    def __init__(self, args: MoXinConfig = None):
-        self.config = args or MoXinConfig()
+    def __init__(self, args: MetaBodyConfig = None):
+        self.config = args or MetaBodyConfig()
         super().__init__(self.config)
         self.vocab_size, self.n_ff_layers, self.n_moe_layers = self.config.vocab_size, self.config.n_ff_layers, self.config.n_moe_layers
         self.input = nn.Embedding(self.config.vocab_size, self.config.dim)

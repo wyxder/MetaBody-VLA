@@ -4,15 +4,15 @@ import torch
 from torch.utils.data.distributed import DistributedSampler
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from dataset.script.vlm_dataset import VLMDataset
-from model.moxin_vlm_model import MoXinVLM
+from model.metabody_vlm_model import MetaBodyVLM
 from train.base_trainer import BaseTrainer
 from train.utils import train_epoch_vlm
 
 
 class VLMSFTTrainer(BaseTrainer):
-    description = "MoXin VLM SFT"
+    description = "MetaBody VLM SFT"
 
     def add_arguments(self):
         self.parser.set_defaults(
@@ -27,14 +27,14 @@ class VLMSFTTrainer(BaseTrainer):
         self.parser.add_argument("--vlm_checkpoint", type=str, default=None)
 
     def build_components(self, lm_config, args, device):
-        tokenizer = AutoTokenizer.from_pretrained('tokenizer/moxin_tokenizer')
+        tokenizer = AutoTokenizer.from_pretrained('tokenizer/metabody_tokenizer')
 
         if args.vlm_checkpoint:
             ckp = args.vlm_checkpoint
         else:
             ckp = f'{args.out_dir}/pretrain_vlm.pth'
 
-        model = MoXinVLM(lm_config)
+        model = MetaBodyVLM(lm_config)
         if os.path.exists(ckp):
             state_dict = torch.load(ckp, map_location=device)
             model.load_state_dict(state_dict, strict=False)
@@ -52,7 +52,7 @@ class VLMSFTTrainer(BaseTrainer):
 
     def run(self):
         args = self.parse_args()
-        lm_config = MoXinConfig()
+        lm_config = MetaBodyConfig()
         os.makedirs(args.out_dir, exist_ok=True)
         device, distributed, rank, _local_rank, world_size = self._setup_device(args)
         ctx = self._create_context(device)

@@ -4,7 +4,7 @@ from PIL import Image
 from torch.utils.data import Dataset
 import torch
 import pyarrow.parquet as pq
-from model.moxin_vlm_model import MoXinVLM
+from model.metabody_vlm_model import MetaBodyVLM
 
 
 class VLMDataset(Dataset):
@@ -61,6 +61,6 @@ class VLMDataset(Dataset):
         loss_mask = torch.tensor(loss_mask[1:], dtype=torch.long)
 
         image = Image.open(io.BytesIO(image_bytes))
-        image_tensor = MoXinVLM.image2tensor(image, self.preprocess).unsqueeze(0)
+        image_tensor = MetaBodyVLM.image2tensor(image, self.preprocess).unsqueeze(0)
 
         return X, Y, loss_mask, image_tensor

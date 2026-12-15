@@ -1,12 +1,12 @@
 import torch
 from torch import nn
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from model.nn.feed_forward import FeedForward
 from model.nn.moe_gate import MoEGate
 
 
 class MOEFeedForward(nn.Module):
-    def __init__(self, args: MoXinConfig):
+    def __init__(self, args: MetaBodyConfig):
         super().__init__()
         self.num_experts_per_tok = args.num_experts_per_tok
         self.experts = nn.ModuleList([FeedForward(args) for _ in range(args.num_experts)])

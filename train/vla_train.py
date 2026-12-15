@@ -4,15 +4,15 @@ import torch
 from torch.utils.data.distributed import DistributedSampler
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from dataset.script.vla_dataset import VLADataset
-from model.moxin_vla_model import MoXinVLA
+from model.metabody_vla_model import MetaBodyVLA
 from train.base_trainer import BaseTrainer
 from train.utils import EMA, train_epoch_vla
 
 
 class VLATrainer(BaseTrainer):
-    description = "MoXin VLA Training"
+    description = "MetaBody VLA Training"
 
     def add_arguments(self):
         self.parser.set_defaults(
@@ -34,8 +34,8 @@ class VLATrainer(BaseTrainer):
         self.parser.add_argument("--action_expert_layers", type=int, default=3)
 
     def build_components(self, lm_config, args, device):
-        tokenizer = AutoTokenizer.from_pretrained('tokenizer/moxin_tokenizer')
-        model = MoXinVLA(
+        tokenizer = AutoTokenizer.from_pretrained('tokenizer/metabody_tokenizer')
+        model = MetaBodyVLA(
             lm_config, action_chunk_size=args.action_chunk_size,
             action_expert_layers=args.action_expert_layers,
             proprio_drop_rate=args.proprio_drop_rate,
@@ -82,7 +82,7 @@ class VLATrainer(BaseTrainer):
             args.norm_stats_path = f"{args.out_dir}/norm_stats_{args.task}.pt"
         if not args.model_name or args.model_name == 'pretrain':
             args.model_name = f"vla_{args.task}"
-        lm_config = MoXinConfig()
+        lm_config = MetaBodyConfig()
         os.makedirs(args.out_dir, exist_ok=True)
         device, distributed, rank, _local_rank, world_size = self._setup_device(args)
         ctx = self._create_context(device)

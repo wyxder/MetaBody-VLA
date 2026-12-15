@@ -1,12 +1,12 @@
 from torch import nn
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from model.nn.attention import Attention
 from model.nn.feed_forward import FeedForward
 from model.nn.rms_normal import RMSNorm
 
 
 class Block(nn.Module):
-    def __init__(self, layer_id: int, args: MoXinConfig):
+    def __init__(self, layer_id: int, args: MetaBodyConfig):
         super().__init__()
         self.attention = Attention(args)
         self.layer_id = layer_id

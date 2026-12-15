@@ -1,20 +1,20 @@
 import torch
 from test.base_chat import BaseChatCLI
 
-from model.moxin_model import MoXinModel
+from model.metabody_model import MetaBodyModel
 from model.lora import LoRAInjector, find_linear_targets
 
 import os
 
 class LoRAChatCLI(BaseChatCLI):
-    description = "Chat with MoXin + LoRA"
+    description = "Chat with MetaBody + LoRA"
 
     def add_arguments(self, parser):
         parser.add_argument('--base_ckpt_name', default='sft02.pth', type=str)
 
         parser.add_argument('--history_cnt', default=0, type=int)
 
-        parser.add_argument('--lora_path', default='out/moxin-lora.pt', type=str)
+        parser.add_argument('--lora_path', default='out/metabody-lora.pt', type=str)
         parser.add_argument('--lora_rank', default=16, type=int)
         parser.add_argument('--lora_alpha', default=16, type=int)
         parser.add_argument('--lora_dropout', default=0.0, type=float)
@@ -27,7 +27,7 @@ class LoRAChatCLI(BaseChatCLI):
     def _load_model(self):
         checkpoint = self.get_checkpoint_path()
         state_dict = torch.load(checkpoint, map_location='cpu')
-        model = MoXinModel(self.config)
+        model = MetaBodyModel(self.config)
         filtered_state = {k: v for k, v in state_dict.items() if 'mask' not in k}
         model.load_state_dict(filtered_state, strict=False)
         model.to(self.device)

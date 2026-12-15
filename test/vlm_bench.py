@@ -1,5 +1,5 @@
 """
-Vision-Language quality benchmark for MoXin VLM.
+Vision-Language quality benchmark for MetaBody VLM.
 
 Samples image-question pairs from the SFT dataset, generates answers,
 and compares with ground truth using multiple metrics.
@@ -28,22 +28,22 @@ import pyarrow.parquet as pq
 from PIL import Image
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
-from model.moxin_vlm_model import MoXinVLM
+from config.metabody_config import MetaBodyConfig
+from model.metabody_vlm_model import MetaBodyVLM
 
 
 # ========================== Model Loading ==========================
 
 def load_model(args):
-    config = MoXinConfig()
-    tokenizer = AutoTokenizer.from_pretrained("tokenizer/moxin_tokenizer")
+    config = MetaBodyConfig()
+    tokenizer = AutoTokenizer.from_pretrained("tokenizer/metabody_tokenizer")
 
     checkpoint = Path(args.out_dir) / args.ckpt_name
     if not checkpoint.is_file():
         print(f"Error: checkpoint not found: {checkpoint}")
         sys.exit(1)
 
-    model = MoXinVLM(config)
+    model = MetaBodyVLM(config)
     state_dict = torch.load(checkpoint, map_location="cpu")
     filtered = {k: v for k, v in state_dict.items() if "mask" not in k}
     model.load_state_dict(filtered, strict=False)
@@ -66,7 +66,7 @@ def generate_answer(model, tokenizer, config, device, image, question, max_new=2
     input_ids = tokenizer(chat_prompt)["input_ids"]
     input_tensor = torch.tensor(input_ids, device=device).unsqueeze(0)
 
-    pixel = MoXinVLM.image2tensor(image, model.processor).to(device).unsqueeze(0)
+    pixel = MetaBodyVLM.image2tensor(image, model.processor).to(device).unsqueeze(0)
 
     outputs = model.generate(
         input_tensor,
@@ -254,7 +254,7 @@ def run_eval(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="VLM Quality Benchmark for MoXin")
+    parser = argparse.ArgumentParser(description="VLM Quality Benchmark for MetaBody")
     parser.add_argument("--out_dir", default="out", type=str)
     parser.add_argument("--ckpt_name", default="sft_vlm.pth", type=str)
     parser.add_argument("--data_path", default="dataset/data/sft_vlm_data.parquet", type=str)

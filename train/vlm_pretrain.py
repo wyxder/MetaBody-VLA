@@ -5,15 +5,15 @@ from torch import optim
 from torch.utils.data.distributed import DistributedSampler
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from dataset.script.vlm_dataset import VLMDataset
-from model.moxin_vlm_model import MoXinVLM
+from model.metabody_vlm_model import MetaBodyVLM
 from train.base_trainer import BaseTrainer
 from train.utils import train_epoch_vlm
 
 
 class VLMPretrainTrainer(BaseTrainer):
-    description = "MoXin VLM Pretraining"
+    description = "MetaBody VLM Pretraining"
 
     def add_arguments(self):
         self.parser.set_defaults(
@@ -28,8 +28,8 @@ class VLMPretrainTrainer(BaseTrainer):
         self.parser.add_argument("--lm_checkpoint", type=str, default=None)
 
     def build_components(self, lm_config, args, device):
-        tokenizer = AutoTokenizer.from_pretrained('tokenizer/moxin_tokenizer')
-        model = MoXinVLM(lm_config)
+        tokenizer = AutoTokenizer.from_pretrained('tokenizer/metabody_tokenizer')
+        model = MetaBodyVLM(lm_config)
         
         if args.lm_checkpoint:
             ckp = args.lm_checkpoint
@@ -65,7 +65,7 @@ class VLMPretrainTrainer(BaseTrainer):
 
     def run(self):
         args = self.parse_args()
-        lm_config = MoXinConfig()
+        lm_config = MetaBodyConfig()
         os.makedirs(args.out_dir, exist_ok=True)
         device, distributed, rank, _local_rank, world_size = self._setup_device(args)
         ctx = self._create_context(device)

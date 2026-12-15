@@ -1,12 +1,12 @@
 import torch
 from torch import nn
 import torch.nn.functional as F
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from model.utils import rotary_emb, repeat_kv
 
 
 class Attention(nn.Module):
-    def __init__(self, config: MoXinConfig):
+    def __init__(self, config: MetaBodyConfig):
         super().__init__()
         self.num_kv_heads = config.n_kv_heads
         self.num_q_heads = config.n_q_heads

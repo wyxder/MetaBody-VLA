@@ -8,12 +8,12 @@ from torch import optim
 from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
 
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from train.utils import train_epoch
 
 
 class BaseTrainer:
-    description = "MoXin Training"
+    description = "MetaBody Training"
 
     def __init__(self):
         self.parser = argparse.ArgumentParser(description=self.description)
@@ -99,7 +99,7 @@ class BaseTrainer:
 
     def run(self):
         args = self.parse_args()
-        lm_config = MoXinConfig()
+        lm_config = MetaBodyConfig()
         os.makedirs(args.out_dir, exist_ok=True)
         device, distributed, rank, _local_rank, world_size = self._setup_device(args)
         ctx = self._create_context(device)

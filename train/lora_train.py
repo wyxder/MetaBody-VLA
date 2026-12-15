@@ -7,14 +7,14 @@ from transformers import AutoTokenizer
 
 from train.base_trainer import BaseTrainer
 from model.lora import LoRAInjector, find_linear_targets
-from model.moxin_model import MoXinModel
+from model.metabody_model import MetaBodyModel
 from dataset.script.sft_dataset import SFTDataset
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from train.utils import train_epoch_lora
 
 
 class LoRATrainer(BaseTrainer):
-    description = "MoXin LoRA Training"
+    description = "MetaBody LoRA Training"
 
     def add_arguments(self):
         self.parser.set_defaults(
@@ -24,10 +24,10 @@ class LoRATrainer(BaseTrainer):
             log_interval=1,
             save_interval=1,
             accumulation_steps=1,
-            model_name='moxin-lora'
+            model_name='metabody-lora'
         )
 
-        self.parser.add_argument('--tokenizer_dir', type=str, default='tokenizer/moxin_tokenizer')
+        self.parser.add_argument('--tokenizer_dir', type=str, default='tokenizer/metabody_tokenizer')
         self.parser.add_argument('--data_path', type=str, default='dataset/data/lora_identity.jsonl')
         self.parser.add_argument('--resume_base', type=str, default='out/sft02.pth')
 
@@ -41,7 +41,7 @@ class LoRATrainer(BaseTrainer):
     def build_components(self, lm_config, args, device):
         tokenizer = AutoTokenizer.from_pretrained(args.tokenizer_dir)
 
-        model = MoXinModel(lm_config)
+        model = MetaBodyModel(lm_config)
         if os.path.isfile(args.resume_base):
             state_dict = torch.load(args.resume_base, map_location='cpu')
             model.load_state_dict(state_dict, strict=False)
@@ -70,7 +70,7 @@ class LoRATrainer(BaseTrainer):
 
     def run(self):
         args = self.parse_args()
-        lm_config = MoXinConfig()
+        lm_config = MetaBodyConfig()
         os.makedirs(args.out_dir, exist_ok=True)
 
         device, distributed, rank, _local_rank, world_size = self._setup_device(args)

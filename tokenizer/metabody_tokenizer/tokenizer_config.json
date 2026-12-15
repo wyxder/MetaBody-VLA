@@ -75,5 +75,5 @@
     "spaces_between_special_tokens": false,
     "tokenizer_class": "PreTrainedTokenizerFast",
     "unk_token": "<|unk|>",
-    "chat_template": "{% if messages[0]['role'] == 'system' %}{{'<|start|><|system|>' + messages[0]['content'] + '<|end|>' }}{% else %}{{'<|start|><|system|>你是 墨心，是一个人工智能助手。<|end|>'}}{% endif %}{% for message in messages %}{% if message['role'] == 'user' %}{{ '<|start|><|user|>' + message['content'] +'<|end|>' }}{% elif message['role'] == 'assistant' %}{{ '<|start|><|assistant|>' + message['content'] +'<|end|>' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|start|><|assistant|>' }}{% endif %}"
+    "chat_template": "{% if messages[0]['role'] == 'system' %}{{'<|start|><|system|>' + messages[0]['content'] + '<|end|>' }}{% else %}{{'<|start|><|system|>你是 元躯，是一个人工智能助手。<|end|>'}}{% endif %}{% for message in messages %}{% if message['role'] == 'user' %}{{ '<|start|><|user|>' + message['content'] +'<|end|>' }}{% elif message['role'] == 'assistant' %}{{ '<|start|><|assistant|>' + message['content'] +'<|end|>' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|start|><|assistant|>' }}{% endif %}"
 }

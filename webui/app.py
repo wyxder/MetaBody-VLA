@@ -17,10 +17,10 @@ from flask import Flask, Response, jsonify, render_template, request
 from PIL import Image
 from transformers import AutoTokenizer
 
-from config.moxin_config import MoXinConfig
+from config.metabody_config import MetaBodyConfig
 from model.lora import LoRAInjector, find_linear_targets
-from model.moxin_model import MoXinModel
-from model.moxin_vlm_model import MoXinVLM
+from model.metabody_model import MetaBodyModel
+from model.metabody_vlm_model import MetaBodyVLM
 
 app = Flask(__name__)
 
@@ -36,8 +36,8 @@ class ChatService:
 
     def __init__(self, args):
         self.args = args
-        self.config = MoXinConfig()
-        self.tokenizer = AutoTokenizer.from_pretrained("tokenizer/moxin_tokenizer")
+        self.config = MetaBodyConfig()
+        self.tokenizer = AutoTokenizer.from_pretrained("tokenizer/metabody_tokenizer")
         self.llm_model = None
         self.vlm_model = None
         self.injector = None
@@ -62,7 +62,7 @@ class ChatService:
             return
 
         state_dict = torch.load(checkpoint, map_location="cpu")
-        model = MoXinModel(self.config)
+        model = MetaBodyModel(self.config)
         filtered = {k: v for k, v in state_dict.items() if "mask" not in k}
         model.load_state_dict(filtered, strict=False)
 
@@ -91,7 +91,7 @@ class ChatService:
             print(f"[WebUI] VLM checkpoint not found: {checkpoint}, skipping")
             return
 
-        model = MoXinVLM(self.config)
+        model = MetaBodyVLM(self.config)
         state_dict = torch.load(checkpoint, map_location="cpu")
         filtered = {k: v for k, v in state_dict.items() if "mask" not in k}
         model.load_state_dict(filtered, strict=False)
@@ -179,7 +179,7 @@ class ChatService:
 
         with self.lock:
             input_tensor = self._build_vlm_inputs(prompt.strip())
-            pixel = MoXinVLM.image2tensor(
+            pixel = MetaBodyVLM.image2tensor(
                 image, self.vlm_model.processor
             ).to(self.device).unsqueeze(0)
 
@@ -257,11 +257,11 @@ def api_chat():
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(description="MoXin Chat WebUI (LLM + VLM)")
+    parser = argparse.ArgumentParser(description="MetaBody Chat WebUI (LLM + VLM)")
     parser.add_argument("--out_dir", default="out", type=str)
     parser.add_argument("--base_ckpt_name", default="sft02.pth", type=str)
     parser.add_argument("--vlm_ckpt_name", default="sft_vlm.pth", type=str)
-    parser.add_argument("--lora_path", default="out/moxin-lora.pt", type=str)
+    parser.add_argument("--lora_path", default="out/metabody-lora.pt", type=str)
     parser.add_argument("--lora_rank", default=16, type=int)
     parser.add_argument("--lora_alpha", default=16, type=int)
     parser.add_argument("--lora_dropout", default=0.0, type=float)

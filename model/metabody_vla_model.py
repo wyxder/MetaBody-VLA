@@ -2,24 +2,24 @@ import torch
 import torch.nn.functional as F
 from typing import Optional, List, Tuple
 
-from config.moxin_config import MoXinConfig
-from model.moxin_vlm_model import MoXinVLM
+from config.metabody_config import MetaBodyConfig
+from model.metabody_vlm_model import MetaBodyVLM
 from model.nn.action_expert import ActionExpert
 from model.nn.flow_matching import FlowMatching
 from model.nn.moe_block import MOEBlock
 
 
-class MoXinVLA(MoXinVLM):
-    config_class = MoXinConfig
+class MetaBodyVLA(MetaBodyVLM):
+    config_class = MetaBodyConfig
 
-    def __init__(self, params: MoXinConfig = None, action_dim=7, proprio_dim=7,
+    def __init__(self, params: MetaBodyConfig = None, action_dim=7, proprio_dim=7,
                  action_chunk_size=16, action_expert_layers=3, action_expert_heads=8,
                  flow_matching_steps=10, n_fuse_layers=4,
                  proprio_drop_rate=0.0, cfg_drop_rate=0.05, cfg_guidance_scale=1.5,
                  **kwargs):
         super().__init__(params, **kwargs)
         if not params:
-            params = MoXinConfig()
+            params = MetaBodyConfig()
         self.params = params
         self.action_dim = action_dim
         self.action_chunk_size = action_chunk_size
@@ -50,7 +50,7 @@ class MoXinVLA(MoXinVLM):
                 pixel_tensors = pixel_tensors.squeeze(2)
             bs, num, c, im_h, im_w = pixel_tensors.shape
             vision_tensors = torch.stack([
-                MoXinVLM.get_image_embeddings(pixel_tensors[:, i, :, :, :], self.vision_encoder)
+                MetaBodyVLM.get_image_embeddings(pixel_tensors[:, i, :, :, :], self.vision_encoder)
                 for i in range(num)
             ], dim=1)
             h = self.count_vision_proj(

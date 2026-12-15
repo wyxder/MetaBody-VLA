@@ -1,12 +1,3 @@
-# 📖 MoXin-VLA 项目全面分析报告
-
-> **文档定位**：基于仓库源码的全面分析与工程化使用说明  
-> **分析日期**：2026-12-14  
-> **分析方式**：源码静态审查 + Python 全量语法编译验证（`python -m py_compile` 通过）  
-> **数据说明**：模型效果数据引自项目原 README 的既有记录，本次分析未重新训练/复现
-
----
-
 ## 📋 项目简介
 
 ![LLM](assets/badges/llm.svg)
@@ -31,16 +22,16 @@
 ![CSS](assets/badges/css3.svg)
 ![License](assets/badges/license.svg)
 
-MoXin（墨心）是一个**完全从零构建**的中文大语言模型（LLM）、多模态视觉语言模型（VLM）与视觉语言动作模型（VLA）项目。
+MetaBody（元躯）是一个**完全从零构建**的中文大语言模型（LLM）、多模态视觉语言模型（VLM）与视觉语言动作模型（VLA）项目。
 它覆盖 **Tokenizer 训练 → 语言模型预训练 → 多阶段 SFT → LoRA 微调 → 图文多模态扩展 → 机器人端到端操控** 的完整技术链路，
 并提供 Flask + SSE 的 WebUI 交互界面。
 
 | 项目档案 | 内容 |
 |---|---|
-| 项目名称 | MoXin（墨心） |
+| 项目名称 | MetaBody（元躯） |
 | 项目定位 | 从零实现的中文 LLM / VLM / VLA 全栈项目，偏学习、研究与实验 |
 | 模型规模 | LLM ≈ 270M；VLA ≈ 292M（不含冻结的 CLIP 视觉编码器） |
-| 权重地址 | HuggingFace：[mozihe/moxin](https://huggingface.co/mozihe/moxin) |
+| 权重地址 | HuggingFace：[原始权重](https://huggingface.co/mozihe/moxin) |
 | 开源许可证 | MIT License |
 | 核心依赖 | PyTorch、Transformers、Tokenizers、Flask、robosuite、LIBERO |
 | 代码规模 | 57 个 Python 文件 / 约 4,865 行；前端 3 个文件 / 约 1,301 行 |
@@ -100,33 +91,20 @@ MoXin（墨心）是一个**完全从零构建**的中文大语言模型（LLM�
 | 机器人仿真 | robosuite | >= 1.4 | Lift 等 Robosuite 任务环境 |
 | 机器人基准 | hf-libero | >= 0.1 | LIBERO-Spatial 等多任务 benchmark |
 | 模型托管 | HuggingFace Hub | — | 模型权重、C-Eval 数据集下载 |
-
-### 🧩 技术栈总览
-
-| 层级 | 核心技术 | 关键文件 |
-|---|---|---|
-| 前端 | HTML5 / CSS3 / 原生 JS / Fetch / SSE | `webui/templates/index.html`、`webui/static/js/app.js`、`webui/static/css/style.css` |
-| 后端 | Python / Flask / SSE / Pillow | `webui/app.py` |
-| AI 推理 | PyTorch / Transformers / CLIP / Flow Matching | `model/*.py`、`model/nn/*.py` |
-| 训练 | PyTorch DDP / AMP / EMA / Cosine LR | `train/*.py` |
-| 数据 | JSONL / Parquet / HDF5 | `dataset/script/*.py` |
-| 仿真 | robosuite / LIBERO | `envs/*.py`、`envs/wrapper/*.py` |
-| 评测 | 自研 benchmark + C-Eval | `test/*.py` |
-
 ---
 
 ## 📁 目录结构
 
 ```text
-Moxin-VLA/
+MetaBody-VLA/
 ├── config/                          # 全局配置
 │   ├── __init__.py
-│   └── moxin_config.py              # MoXinConfig：维度、层数、GQA、MoE、词表等超参数
+│   └── metabody_config.py              # MetaBodyConfig：维度、层数、GQA、MoE、词表等超参数
 ├── model/                           # 模型定义（纯 PyTorch）
 │   ├── __init__.py
-│   ├── moxin_model.py               # LLM 主模型（2 Dense + 10 MoE）
-│   ├── moxin_vlm_model.py           # VLM 多模态模型（CLIP + VisionProj）
-│   ├── moxin_vla_model.py           # VLA 动作模型（Action Expert + Flow Matching）
+│   ├── metabody_model.py               # LLM 主模型（2 Dense + 10 MoE）
+│   ├── metabody_vlm_model.py           # VLM 多模态模型（CLIP + VisionProj）
+│   ├── metabody_vla_model.py           # VLA 动作模型（Action Expert + Flow Matching）
 │   ├── lora.py                      # LoRA 适配器与 forward hook 注入器
 │   ├── utils.py                     # RoPE、GQA repeat_kv、image2tensor
 │   ├── clip-vit-base-patch16/       # CLIP 视觉编码器（Git 子模块，当前为空）
@@ -161,7 +139,7 @@ Moxin-VLA/
 ├── tokenizer/
 │   ├── __init__.py
 │   ├── train_tokenizer.py           # BPE Tokenizer 训练脚本
-│   └── moxin_tokenizer/             # 已训练 Tokenizer（vocab/merges/tokenizer.json）
+│   └── metabody_tokenizer/             # 已训练 Tokenizer（vocab/merges/tokenizer.json）
 ├── train/
 │   ├── __init__.py
 │   ├── base_trainer.py              # 训练器基类（DDP、AMP、DataLoader、保存）
@@ -204,7 +182,7 @@ Moxin-VLA/
 
 | 目录 | 职责 | 关键产出 |
 |---|---|---|
-| `config/` | 集中定义模型超参数 | `MoXinConfig` |
+| `config/` | 集中定义模型超参数 | `MetaBodyConfig` |
 | `model/` | LLM / VLM / VLA / LoRA 模型实现 | 可训练、可推理的模型类 |
 | `model/nn/` | Transformer、MoE、Action Expert、Flow Matching 基础组件 | 原子网络模块 |
 | `dataset/script/` | 四类数据集的读取、清洗、mask、归一化 | `Dataset` 实现 |
@@ -243,8 +221,8 @@ Moxin-VLA/
 | 算法 | ByteLevel BPE |
 | 词表大小 | 9,600 |
 | 特殊 Token | `<\|unk\|>`、`<\|pad\|>`、`<\|start\|>`、`<\|end\|>`、`<\|user\|>`、`<\|assistant\|>`、`<\|system\|>` |
-| Chat 模板 | `<\|start\|><\|system\|>你是 墨心，是一个人工智能助手。<\|end\|>` + 多轮 user/assistant 片段 |
-| 产物 | `tokenizer/moxin_tokenizer/{tokenizer.json, vocab.json, merges.txt, tokenizer_config.json}` |
+| Chat 模板 | `<\|start\|><\|system\|>你是 元躯，是一个人工智能助手。<\|end\|>` + 多轮 user/assistant 片段 |
+| 产物 | `tokenizer/metabody_tokenizer/{tokenizer.json, vocab.json, merges.txt, tokenizer_config.json}` |
 
 #### 2️⃣ LLM（约 270M 参数）
 
@@ -265,11 +243,11 @@ Moxin-VLA/
 
 **核心实现：**
 
-- `model/moxin_model.py`：Embedding（与 LM Head 权重共享）→ 2 × `Block` + 10 × `MOEBlock` → RMSNorm → LM Head。
+- `model/metabody_model.py`：Embedding（与 LM Head 权重共享）→ 2 × `Block` + 10 × `MOEBlock` → RMSNorm → LM Head。
 - `model/nn/attention.py`：GQA + RoPE + `scaled_dot_product_attention` + KV Cache，支持流式自回归推理。
 - `model/nn/moe_gate.py`：Top-2 路由 + softmax 归一化 + 负载均衡辅助损失。
 - `model/nn/moe_feed_forward.py`：按专家分桶批量执行，4 路由专家 + 1 共享专家。
-- `model/moxin_model.py`：`generate` / `stream` 支持 temperature、top-p、repetition penalty 与逐 token 流式输出。
+- `model/metabody_model.py`：`generate` / `stream` 支持 temperature、top-p、repetition penalty 与逐 token 流式输出。
 
 #### 3️⃣ VLM（视觉语言模型）
 
@@ -282,7 +260,7 @@ Moxin-VLA/
 
 | 项目 | 说明 |
 |---|---|
-| 实现文件 | `model/moxin_vlm_model.py`、`model/nn/vision_proj.py` |
+| 实现文件 | `model/metabody_vlm_model.py`、`model/nn/vision_proj.py` |
 | 视觉编码器 | OpenAI CLIP ViT-B/16，参数冻结，路径 `model/clip-vit-base-patch16` |
 | 图像 Token | `'@' * 196`（对应 224×224 图像、16×16 patch） |
 | 投影层 | `VisionProj(768 → 768)`，可学习 |
@@ -362,7 +340,7 @@ Flow Matching 采样（10 步二阶 ODE + CFG guidance）
 |---|---|---|---|---|
 | `train/pretrain.py` | 随机初始化 | `dataset/data/pretrain_data.jsonl` | epochs=2, batch=64, lr=5e-4, accum=8 | `out/pretrain.pth` |
 | `train/sft_train.py` | `out/sft01.pth`（硬编码） | `dataset/data/sft_data02.jsonl` | epochs=2, batch=64, lr=5e-5, accum=1 | `out/sft02.pth` |
-| `train/lora_train.py` | `out/sft02.pth` | `dataset/data/lora_identity.jsonl` | epochs=50, batch=32, lr=1e-4, rank=16, alpha=16 | `out/moxin-lora.pt` |
+| `train/lora_train.py` | `out/sft02.pth` | `dataset/data/lora_identity.jsonl` | epochs=50, batch=32, lr=1e-4, rank=16, alpha=16 | `out/metabody-lora.pt` |
 | `train/vlm_pretrain.py` | `out/sft02.pth` | `dataset/data/pretrain_vlm_data.parquet` | epochs=4, batch=64, lr=5e-4 | `out/pretrain_vlm.pth` |
 | `train/vlm_sft.py` | `out/pretrain_vlm.pth` | `dataset/data/sft_vlm_data.parquet` | epochs=3, batch=64, lr=5e-5 | `out/sft_vlm.pth` |
 | `train/vla_train.py` | `out/sft_vlm.pth` | `dataset/data/{task}.hdf5` | epochs=15, batch=64, lr=1e-4, freeze=8, chunk=16 | `out/vla_{task}.pth` + `out/norm_stats_{task}.pt` |
@@ -420,7 +398,7 @@ flowchart LR
     B --> C[文本预训练<br/>pretrain.pth]
     C --> D[SFT 第一阶段<br/>sft01.pth]
     D --> E[SFT 第二阶段<br/>sft02.pth]
-    E --> F[LoRA 微调<br/>moxin-lora.pt]
+    E --> F[LoRA 微调<br/>metabody-lora.pt]
     E --> G[VLM 预训练<br/>pretrain_vlm.pth]
     G --> H[VLM SFT<br/>sft_vlm.pth]
     H --> I[VLA 训练<br/>vla_{task}.pth]
@@ -434,11 +412,11 @@ flowchart LR
 
 | 阶段 | 输入 | 关键动作 | 产出 | 仓库状态 |
 |---|---|---|---|---|
-| 1. Tokenizer | 中文语料 JSONL | ByteLevel BPE，词表 9600 | `tokenizer/moxin_tokenizer` | ✅ 脚本完整 |
+| 1. Tokenizer | 中文语料 JSONL | ByteLevel BPE，词表 9600 | `tokenizer/metabody_tokenizer` | ✅ 脚本完整 |
 | 2. 文本预训练 | `pretrain_data.jsonl` | 因果语言模型训练 | `out/pretrain.pth` | ✅ 脚本完整 |
 | 3. SFT-1 | `pretrain.pth`，seq_len=512 | 对话格式 SFT | `out/sft01.pth` | ⚠️ 仓库未提供独立脚本 |
 | 4. SFT-2 | `sft01.pth`，seq_len=1024 | 长序列对话 SFT | `out/sft02.pth` | ✅ `sft_train.py` 实现 |
-| 5. LoRA | `sft02.pth` | 冻结基座，训练低秩适配器 | `out/moxin-lora.pt` | ✅ 脚本完整 |
+| 5. LoRA | `sft02.pth` | 冻结基座，训练低秩适配器 | `out/metabody-lora.pt` | ✅ 脚本完整 |
 | 6. VLM 预训练 | `sft02.pth` + 图文 Parquet | 冻结 CLIP/LLM 主体，训练投影层 | `out/pretrain_vlm.pth` | ✅ 脚本完整 |
 | 7. VLM SFT | `pretrain_vlm.pth` | 全参数微调（CLIP 冻结） | `out/sft_vlm.pth` | ✅ 脚本完整 |
 | 8. VLA 训练 | `sft_vlm.pth` + HDF5 | 冻结前 8 层，训练 Action Expert + 后 4 层 | `out/vla_{task}.pth`、`norm_stats_{task}.pt` | ✅ 脚本完整 |
@@ -509,7 +487,7 @@ done: true 时保存对话历史（LLM 模式）
 
 ```bash
 git clone <repository-url>
-cd Moxin-VLA
+cd MetaBody-VLA
 
 # 创建虚拟环境
 python -m venv .venv
@@ -531,14 +509,14 @@ git submodule update --init --recursive
 
 ### 2️⃣ 准备模型权重与 CLIP 编码器
 
-模型权重托管于 HuggingFace：[mozihe/moxin](https://huggingface.co/mozihe/moxin)，下载后统一放置到 `out/` 目录：
+模型权重托管于 HuggingFace：[原始权重](https://huggingface.co/mozihe/moxin)，下载后统一放置到 `out/` 目录：
 
 | 权重文件 | 用途 |
 |---|---|
 | `pretrain.pth` | 文本预训练 |
 | `sft01.pth` | SFT 第一阶段（seq_len=512） |
 | `sft02.pth` | SFT 第二阶段（seq_len=1024），WebUI 默认 LLM 权重 |
-| `moxin-lora.pt` | LoRA 微调权重 |
+| `metabody-lora.pt` | LoRA 微调权重 |
 | `pretrain_vlm.pth` | VLM 预训练 |
 | `sft_vlm.pth` | VLM SFT，WebUI 默认 VLM 权重 |
 | `vla_lift.pth` | VLA Lift 单任务 |
@@ -558,7 +536,7 @@ python -m webui.app
 python -m webui.app --host 0.0.0.0 --port 7860 --device cuda
 
 # 加载 LoRA 并合并到基础权重
-python -m webui.app --lora_path out/moxin-lora.pt --merge
+python -m webui.app --lora_path out/metabody-lora.pt --merge
 ```
 
 **WebUI 启动参数：**
@@ -568,7 +546,7 @@ python -m webui.app --lora_path out/moxin-lora.pt --merge
 | `--out_dir` | `out` | 权重目录 |
 | `--base_ckpt_name` | `sft02.pth` | LLM 权重文件名 |
 | `--vlm_ckpt_name` | `sft_vlm.pth` | VLM 权重文件名 |
-| `--lora_path` | `out/moxin-lora.pt` | LoRA 权重路径 |
+| `--lora_path` | `out/metabody-lora.pt` | LoRA 权重路径 |
 | `--lora_rank` | `16` | LoRA 秩 |
 | `--lora_alpha` | `16` | LoRA 缩放系数 |
 | `--lora_dropout` | `0.0` | LoRA Dropout |
@@ -631,7 +609,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 ```bash
 # LLM 对话
 python -m test.sft_test
-python -m test.lora_test --lora_path out/moxin-lora.pt
+python -m test.lora_test --lora_path out/metabody-lora.pt
 
 # VLM 对话
 python -m test.vlm_sft_test
@@ -762,9 +740,9 @@ python -m test.vla_demo --task libero_spatial --inference_steps 20 --guidance_sc
 ```text
 data: {"token": "你好", "done": false}
 
-data: {"token": "你好，我是 MoXin……", "done": false}
+data: {"token": "你好，我是 MetaBody……", "done": false}
 
-data: {"token": "你好，我是 MoXin……（最终全文）", "done": true, "messages": [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}]}
+data: {"token": "你好，我是 MetaBody……（最终全文）", "done": true, "messages": [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}]}
 ```
 
 | 字段 | 类型 | 说明 |
@@ -788,13 +766,13 @@ data: {"error": "VLM 模式需要上传图片"}
 
 | 类 / 方法 | 签名（简化） | 返回值 / 说明 |
 |---|---|---|
-| `MoXinModel.forward` | `forward(input_ids, past_key_values=None, logits_to_keep=0, start_pos=0)` | `(logits, past_kvs, aux_loss)` |
-| `MoXinModel.generate` | `generate(input_ids, eos_token_id=2, max_new_tokens=1024, temperature=0.75, top_p=0.90, stream=False, rp=1.0, pad_token_id=0)` | 完整 token 序列；`stream=True` 时返回生成器 |
-| `MoXinModel.stream` | `stream(input_ids, eos_token_id, max_new_tokens, temperature, top_p, rp)` | 逐 token 生成器 |
-| `MoXinVLM.forward` | `forward(input_ids, pixel_tensors=None, ...)` | `(logits, past_kvs, aux_loss)` |
-| `MoXinVLM.generate` | `generate(..., pixel_tensors=pixel)` | 图文流式/非流式生成 |
-| `MoXinVLA.forward` | `forward(input_ids, pixel_tensors, proprio, actions, action_mask, context_mask)` | `(logits, hidden_states, past_kvs, aux_loss, action_loss)` |
-| `MoXinVLA.predict_actions` | `predict_actions(input_ids, pixel_tensors, proprio, num_steps=None, guidance_scale=None)` | 动作块 `(B, chunk_size, action_dim)` |
+| `MetaBodyModel.forward` | `forward(input_ids, past_key_values=None, logits_to_keep=0, start_pos=0)` | `(logits, past_kvs, aux_loss)` |
+| `MetaBodyModel.generate` | `generate(input_ids, eos_token_id=2, max_new_tokens=1024, temperature=0.75, top_p=0.90, stream=False, rp=1.0, pad_token_id=0)` | 完整 token 序列；`stream=True` 时返回生成器 |
+| `MetaBodyModel.stream` | `stream(input_ids, eos_token_id, max_new_tokens, temperature, top_p, rp)` | 逐 token 生成器 |
+| `MetaBodyVLM.forward` | `forward(input_ids, pixel_tensors=None, ...)` | `(logits, past_kvs, aux_loss)` |
+| `MetaBodyVLM.generate` | `generate(..., pixel_tensors=pixel)` | 图文流式/非流式生成 |
+| `MetaBodyVLA.forward` | `forward(input_ids, pixel_tensors, proprio, actions, action_mask, context_mask)` | `(logits, hidden_states, past_kvs, aux_loss, action_loss)` |
+| `MetaBodyVLA.predict_actions` | `predict_actions(input_ids, pixel_tensors, proprio, num_steps=None, guidance_scale=None)` | 动作块 `(B, chunk_size, action_dim)` |
 | `LoRAInjector.attach` | `attach(target_modules, rank=16, alpha=None, dropout=0.0, fan_in_fan_out=False)` | 注入 LoRA 适配器 |
 | `LoRAInjector.load_lora_state_dict` | `load_lora_state_dict(state, strict=True)` | 加载 LoRA 权重并校验 rank |
 | `LoRAInjector.merge_all` | `merge_all()` | 将 LoRA 增量合并进基础权重 |
@@ -865,7 +843,7 @@ data: {"error": "VLM 模式需要上传图片"}
 
 | 评估维度 | 评分 | 说明 |
 |---|---|---|
-| 🏗️ 架构设计 | ★★★★☆ | 模型、训练、数据、环境、评测分层清晰；`MoXinConfig` 统一超参数；模型继承关系合理 |
+| 🏗️ 架构设计 | ★★★★☆ | 模型、训练、数据、环境、评测分层清晰；`MetaBodyConfig` 统一超参数；模型继承关系合理 |
 | 📖 代码可读性 | ★★★★☆ | 命名规范、单文件职责单一、注释适量；核心算法（GQA、MoE、Flow Matching）实现紧凑 |
 | 🧰 工程化程度 | ★★★☆☆ | 具备 DDP、AMP、EMA、日志、checkpoint 等能力；但缺少 CI、打包配置、配置中心与容器化 |
 | 🧪 测试与质量保障 | ★☆☆☆☆ | `test/` 为手工推理/评测脚本，**不是 pytest 单元测试**；无断言测试、无覆盖率、无 CI |
@@ -883,18 +861,18 @@ data: {"error": "VLM 模式需要上传图片"}
 | 两阶段 SFT：SFT-1（seq_len=512）→ SFT-2（seq_len=1024） | `train/sft_train.py` 仅实现 SFT-2：固定加载 `out/sft01.pth`、固定数据 `dataset/data/sft_data02.jsonl`、`max_length` 取 config 默认 1024；仓库无 SFT-1 入口 | ⚠️ **部分实现**，SFT-1 无法直接复现 |
 | VLM 预训练「冻结 CLIP + LLM，仅训练 VisionProj」 | `train/vlm_pretrain.py` 冻结除 `vision_proj` 外的参数后，**又解冻最后 2 层 Transformer** 参与训练 | ⚠️ 表述不完整 |
 | VLA 训练「冻结前 8 层 Transformer，训练 Action Expert + Feature Fusion + 后 4 层」 | `vla_train.py` 默认 `freeze_lm_layers=8`、`n_fuse_layers=4`；但代码同时训练 `vision_proj`、Embedding/LM Head（tied）、final norm 等未冻结参数 | ⚠️ 描述偏简化 |
-| Action Expert ≈ 22M 参数 | 按 `ActionExpert` 默认 2 层估算约 22M；`MoXinVLA` / `vla_train` 默认 `action_expert_layers=3`，估算约 30M | ⚠️ 参数口径差异 |
+| Action Expert ≈ 22M 参数 | 按 `ActionExpert` 默认 2 层估算约 22M；`MetaBodyVLA` / `vla_train` 默认 `action_expert_layers=3`，估算约 30M | ⚠️ 参数口径差异 |
 | VLA ≈ 292M 参数 | LLM 约 270M + Action Expert（22~30M），不含冻结 CLIP；量级一致 | ✅ 基本一致 |
-| LLM ≈ 270M 参数 | 按 `MoXinConfig` 默认值估算约 270M（Embedding 7.4M + 12 层约 263M） | ✅ 基本一致 |
+| LLM ≈ 270M 参数 | 按 `MetaBodyConfig` 默认值估算约 270M（Embedding 7.4M + 12 层约 263M） | ✅ 基本一致 |
 | LoRA 基于 forward hook，支持 attach / detach / merge | `model/lora.py` 完整实现上述能力及 rank 校验 | ✅ 一致 |
 | 分布式训练：原生 DDP，兼容多 GPU 与 CPU | `BaseTrainer._setup_device` 支持 NCCL/Gloo，CPU 分布式可用 | ✅ 一致 |
 | WebUI：Flask + SSE，支持 LLM 对话与 VLM 看图 | `webui/app.py` 实现 `/api/chat` SSE 流式接口与双模式 | ✅ 一致 |
 | VLA 推理参数：inference_steps=10、guidance_scale=1.5、execute_horizon=4、blend_decay=0.1 | `test/vla_test.py` 默认值与之一致 | ✅ 一致 |
-| 项目结构根目录 `moxin_vlm/` | 实际仓库根目录为 `Moxin-VLA/`，且 `webui/static/` 未在原文目录树中列出 | ℹ️ 文档细节过时 |
+| 项目结构根目录 `metabody_vlm/` | 实际仓库根目录为 `MetaBody-VLA/`，且 `webui/static/` 未在原文目录树中列出 | ℹ️ 文档细节过时 |
 
 ### 📊 性能基准（引自项目 README）
 
-#### LLM 中文语言能力（MoXin SFT，270M）
+#### LLM 中文语言能力（MetaBody SFT，270M）
 
 | 指标 | 数值 |
 |---|---:|
@@ -940,12 +918,12 @@ data: {"error": "VLM 模式需要上传图片"}
 
 | 模型 | 参数量 | 成功率 | 硬件 |
 |---|---:|---:|---|
-| **MoXin VLA** | **292M** | **70%** | **1× A100** |
+| **MetaBody VLA** | **292M** | **70%** | **1× A100** |
 | SmolVLA | 450M | 90% | 1× consumer GPU |
 | OpenVLA | 7B | 96% | 8× A100 |
 | π₀.₅ | 3B | 97% | 8× H100 |
 
-> 📌 以上数据均引自项目 README，**本次分析未重新训练复现**。MoXin VLA 以 292M 参数量取得 70% 成功率，参数效率突出，但与更大规模前沿模型仍有明显差距。
+> 📌 以上数据均引自项目 README，**本次分析未重新训练复现**。MetaBody VLA 以 292M 参数量取得 70% 成功率，参数效率突出，但与更大规模前沿模型仍有明显差距。
 
 ### ⚠️ 风险与不足
 
@@ -980,7 +958,7 @@ data: {"error": "VLM 模式需要上传图片"}
 
 ### ✅ 总结
 
-MoXin-VLA 是一个**完成度较高、教学价值突出**的从零实现项目：
+MetaBody-VLA 是一个**完成度较高、教学价值突出**的从零实现项目：
 
 1. **技术链路完整**：从 Tokenizer、LLM 预训练、SFT、LoRA，到 VLM 多模态、VLA 机器人操控，覆盖大模型工程的主要环节。
 2. **核心组件自研**：MoE 路由、GQA、RoPE、SwiGLU、RMSNorm、Flow Matching、Action Expert 全部基于 PyTorch 原生实现，适合深入理解底层原理。
@@ -1031,7 +1009,7 @@ MoXin-VLA 是一个**完成度较高、教学价值突出**的从零实现项目
 
 ### 🔗 参考资料
 
-- [MoXin 模型权重（HuggingFace）](https://huggingface.co/mozihe/moxin)
+- [MetaBody 模型权重（HuggingFace）](https://huggingface.co/mozihe/moxin)
 - [MiniMind](https://github.com/jingyaogong/minimind) — 项目灵感来源
 - [OpenAI CLIP](https://github.com/openai/CLIP) — 视觉编码器
 - [HuggingFace Transformers](https://github.com/huggingface/transformers) — Tokenizer 与模型基类

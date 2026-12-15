@@ -108,13 +108,13 @@ document.addEventListener("DOMContentLoaded", () => {
       uploadBtn.classList.remove("hidden");
       historyGroup.classList.add("hidden");
       userInput.placeholder = "输入关于图片的问题…";
-      welcomeSub.textContent = "基于 MoXin 视觉语言模型，上传图片开始对话";
+      welcomeSub.textContent = "基于 MetaBody 视觉语言模型，上传图片开始对话";
       quickPrompts.classList.add("hidden");
     } else {
       uploadBtn.classList.add("hidden");
       historyGroup.classList.remove("hidden");
       userInput.placeholder = "输入你的问题…";
-      welcomeSub.textContent = "基于 MoXin 大语言模型，支持 LoRA 微调推理";
+      welcomeSub.textContent = "基于 MetaBody 大语言模型，支持 LoRA 微调推理";
       quickPrompts.classList.remove("hidden");
       removeImage();
     }
@@ -249,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
     div.className = `msg ${role}`;
 
     const avatarLabel = role === "user" ? "你" : "M";
-    const roleLabel   = role === "user" ? "你" : "MoXin";
+    const roleLabel   = role === "user" ? "你" : "MetaBody";
     let rendered      = role === "user" ? escapeHtml(content) : renderMarkdown(content);
 
     let imageHtml = "";
@@ -297,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
     assistantDiv.innerHTML = `
       <div class="msg-avatar">M</div>
       <div class="msg-body">
-        <div class="msg-role">MoXin</div>
+        <div class="msg-role">MetaBody</div>
         <div class="msg-content">
           <div class="typing-indicator"><span></span><span></span><span></span></div>
         </div>

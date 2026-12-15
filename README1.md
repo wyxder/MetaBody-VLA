@@ -1,5 +1,5 @@
 <p align="center">
-  <b style="font-size: 2em;">MoXin（墨心）</b>
+  <b style="font-size: 2em;">MetaBody（元躯）</b>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 ## 简介
 
-MoXin（墨心）是一个完全从零构建的中文语言模型项目，覆盖从 Tokenizer 训练、语言模型预训练、多阶段 SFT、LoRA 微调到多模态视觉语言扩展的完整流程，并进一步扩展至视觉语言动作（VLA）模型，实现端到端的机器人操控。项目不依赖任何第三方训练框架，所有组件均基于 PyTorch 原生实现。
+MetaBody（元躯）是一个完全从零构建的中文语言模型项目，覆盖从 Tokenizer 训练、语言模型预训练、多阶段 SFT、LoRA 微调到多模态视觉语言扩展的完整流程，并进一步扩展至视觉语言动作（VLA）模型，实现端到端的机器人操控。项目不依赖任何第三方训练框架，所有组件均基于 PyTorch 原生实现。
 
 ### 核心特性
 
@@ -33,14 +33,14 @@ MoXin（墨心）是一个完全从零构建的中文语言模型项目，覆盖
 
 ### 模型权重
 
-模型权重托管在 HuggingFace：[mozihe/moxin](https://huggingface.co/mozihe/moxin)
+模型权重托管在 HuggingFace：[原始权重](https://huggingface.co/mozihe/moxin)
 
 | 权重文件 | 说明 |
 |---|---|
 | `pretrain.pth` | 文本预训练 |
 | `sft01.pth` | SFT 第一阶段 (seq_len=512) |
 | `sft02.pth` | SFT 第二阶段 (seq_len=1024) |
-| `moxin-lora.pt` | LoRA 微调权重 |
+| `metabody-lora.pt` | LoRA 微调权重 |
 | `pretrain_vlm.pth` | VLM 预训练 |
 | `sft_vlm.pth` | VLM SFT |
 | `vla_lift.pth` | VLA — Lift 单任务 |
@@ -108,13 +108,13 @@ Multi-Layer Feature Fusion (后 4 层 softmax 加权融合 + RMSNorm)
 ## 项目结构
 
 ```
-moxin_vlm/
+metabody_vlm/
 ├── config/
-│   └── moxin_config.py              # 模型超参数配置
+│   └── metabody_config.py              # 模型超参数配置
 ├── model/
-│   ├── moxin_model.py               # LLM 主模型
-│   ├── moxin_vlm_model.py           # VLM 多模态模型
-│   ├── moxin_vla_model.py           # VLA 动作模型
+│   ├── metabody_model.py               # LLM 主模型
+│   ├── metabody_vlm_model.py           # VLM 多模态模型
+│   ├── metabody_vla_model.py           # VLA 动作模型
 │   ├── lora.py                      # LoRA 适配器与注入器
 │   ├── utils.py                     # RoPE、GQA repeat_kv、image2tensor
 │   └── nn/
@@ -137,7 +137,7 @@ moxin_vlm/
 │       └── libero.py                # LIBERO 环境封装
 ├── tokenizer/
 │   ├── train_tokenizer.py           # BPE Tokenizer 训练脚本
-│   └── moxin_tokenizer/             # 训练好的 Tokenizer 文件
+│   └── metabody_tokenizer/             # 训练好的 Tokenizer 文件
 ├── dataset/script/
 │   ├── pretrain_dataset.py          # 预训练数据集 (JSONL)
 │   ├── sft_dataset.py               # SFT 数据集 (对话格式)
@@ -193,7 +193,7 @@ python -m tokenizer.train_tokenizer
 在 `dataset/data/tokenizer_data.jsonl` 上训练 BPE Tokenizer（词表 9600），Chat 模板：
 
 ```
-<|start|><|system|>你是 墨心，是一个人工智能助手。<|end|>
+<|start|><|system|>你是 元躯，是一个人工智能助手。<|end|>
 <|start|><|user|>用户消息<|end|>
 <|start|><|assistant|>助手回复<|end|>
 ```
@@ -228,7 +228,7 @@ python -m train.sft_train
 python -m train.lora_train
 ```
 
-冻结基础模型，仅训练 LoRA 低秩适配器。输出：`out/moxin-lora.pt`
+冻结基础模型，仅训练 LoRA 低秩适配器。输出：`out/metabody-lora.pt`
 
 ### 5. VLM 预训练 → SFT
 
@@ -281,19 +281,19 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 > **user**: 你是谁？你叫什么名字？
 >
-> **moxin**: 您好，我是 moxin，由 mozihe 开发。我是 moxin，一个由 mozihe 开发的人工智能助手。
+> **metabody**: 您好，我是 metabody，由 mozihe 开发。我是 metabody，一个由 mozihe 开发的人工智能助手。
 
 ---
 
 > **user**: 请用简洁的语言解释一下什么是Transformer架构。
 >
-> **moxin**: Transformer架构是一种基于自注意力机制的机器学习模型，它可以在大规模数据集上进行训练，以捕捉输入序列中的上下文信息，从而实现对文本、图像、音频等不同形式的信息的理解和处理。
+> **metabody**: Transformer架构是一种基于自注意力机制的机器学习模型，它可以在大规模数据集上进行训练，以捕捉输入序列中的上下文信息，从而实现对文本、图像、音频等不同形式的信息的理解和处理。
 
 ---
 
 > **user**: 用Python写一个快速排序算法。
 >
-> **moxin**: 快速排序是一种高效的排序算法，采用分治法策略。以下是使用Python实现的快速排序算法：
+> **metabody**: 快速排序是一种高效的排序算法，采用分治法策略。以下是使用Python实现的快速排序算法：
 >
 > ```python
 > def quick_sort(arr):
@@ -312,7 +312,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 > **user**: 请推荐三本值得阅读的中国古典名著，并简要说明推荐理由。
 >
-> **moxin**: 推荐三本中国古典名著，它们不仅在文学艺术上有着极高的成就，而且在历史、哲学、社会学等多个领域都有着深远的影响。
+> **metabody**: 推荐三本中国古典名著，它们不仅在文学艺术上有着极高的成就，而且在历史、哲学、社会学等多个领域都有着深远的影响。
 >
 > 1. **《红楼梦》**：作者曹雪芹，是中国古代小说的巅峰之作。这部小说以贾、王、史、薛四大家族的兴衰为背景，通过贾宝玉与林黛玉、薛宝钗的爱情故事，展现了封建社会的种种矛盾和人性的复杂。
 >
@@ -324,7 +324,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 > **user**: 如果地球停止自转会发生什么？
 >
-> **moxin**: 如果地球突然停止自转，将会发生一系列极其严重和灾难性的事件：
+> **metabody**: 如果地球突然停止自转，将会发生一系列极其严重和灾难性的事件：
 >
 > 1. **极端温度变化**：地球的自转导致了日夜的交替。如果地球停止自转，极端的温度变化将非常剧烈，可能导致极地冰盖和高山冰川融化，引发海平面上升。
 > 2. **生态系统崩溃**：极端的温度变化将导致生态系统的崩溃。许多物种将无法适应这种极端环境，导致物种灭绝。
@@ -335,7 +335,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 > **user**: 春天来了，描写一下你眼中的春天。
 >
-> **moxin**: 春天，这个季节总是充满了生机与希望，它以它独有的方式，唤醒了沉睡的大地，带来了温暖的阳光、清新的空气和各种生命的活力。在春天，天空呈现出一种深邃而清澈的蓝色，偶尔飘过几朵白云，如同轻盈的羽毛。树木开始抽出嫩绿的新芽，花朵竞相开放，红的、黄的、紫的、白的，五彩斑斓，如同大自然的调色盘，将大地装扮得五彩斑斓。田野里，农民们忙碌着，播种希望，期待着秋天的丰收。
+> **metabody**: 春天，这个季节总是充满了生机与希望，它以它独有的方式，唤醒了沉睡的大地，带来了温暖的阳光、清新的空气和各种生命的活力。在春天，天空呈现出一种深邃而清澈的蓝色，偶尔飘过几朵白云，如同轻盈的羽毛。树木开始抽出嫩绿的新芽，花朵竞相开放，红的、黄的、紫的、白的，五彩斑斓，如同大自然的调色盘，将大地装扮得五彩斑斓。田野里，农民们忙碌着，播种希望，期待着秋天的丰收。
 
 ### VLM 图文对话
 
@@ -346,7 +346,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 **user**: 当这个人盯着苹果时，他可能在想些什么呢？
 
-**moxin**: 当这个男人盯着苹果的时候，他可能在思考苹果的外观、味道和质地。他也许会考虑苹果的颜色、大小、形状、质地和整体外观，或者只是单纯地欣赏苹果的外观。此外，他还可能在思考苹果的新鲜度，因为这表明它已经准备好被食用了。
+**metabody**: 当这个男人盯着苹果的时候，他可能在思考苹果的外观、味道和质地。他也许会考虑苹果的颜色、大小、形状、质地和整体外观，或者只是单纯地欣赏苹果的外观。此外，他还可能在思考苹果的新鲜度，因为这表明它已经准备好被食用了。
 
 </td>
 </tr>
@@ -359,7 +359,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 **user**: 写一个详细的描述给定的图像。
 
-**moxin**: 这幅图片描绘了一个美丽的海滩场景，人们在那里享受着阳光明媚的一天。可以看到许多人在海边散步、玩耍和放松。有些人站在水边，而其他人则坐在沙滩上。海滩上散布着几把遮阳伞，为游人提供遮阴和舒适。沙滩上还摆放着几把椅子，供人们休息和欣赏海景时使用。
+**metabody**: 这幅图片描绘了一个美丽的海滩场景，人们在那里享受着阳光明媚的一天。可以看到许多人在海边散步、玩耍和放松。有些人站在水边，而其他人则坐在沙滩上。海滩上散布着几把遮阳伞，为游人提供遮阴和舒适。沙滩上还摆放着几把椅子，供人们休息和欣赏海景时使用。
 
 </td>
 </tr>
@@ -372,7 +372,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 **user**: 在这个滑板场景中可能会出现什么问题？
 
-**moxin**: 在图中，一名男子正骑着滑板沿着金属栏杆滑行。这个场景中可能出现的问题是滑板运动员失去平衡而跌倒。由于滑板运动员正在表演特技，因此有可能失去控制而导致跌倒或受伤。为了避免这些问题，滑板运动员应该确保他们有足够的技能和经验来安全地完成这些特技动作，并且在尝试这些特技之前应该穿戴保护装备。
+**metabody**: 在图中，一名男子正骑着滑板沿着金属栏杆滑行。这个场景中可能出现的问题是滑板运动员失去平衡而跌倒。由于滑板运动员正在表演特技，因此有可能失去控制而导致跌倒或受伤。为了避免这些问题，滑板运动员应该确保他们有足够的技能和经验来安全地完成这些特技动作，并且在尝试这些特技之前应该穿戴保护装备。
 
 </td>
 </tr>
@@ -385,7 +385,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 **user**: 在这样的环境下放个钟有什么用？
 
-**moxin**: 在这样的环境下，时钟有很多用途。首先，它为路人提供了一个容易看到和阅读的时间参照物，使他们能够掌握时间并安排日常活动。其次，时钟可作为地标，帮助人们在城市中找到方向。此外，它还能成为一个装饰元素，提升整个空间的美感，营造出一种吸引人的气氛。
+**metabody**: 在这样的环境下，时钟有很多用途。首先，它为路人提供了一个容易看到和阅读的时间参照物，使他们能够掌握时间并安排日常活动。其次，时钟可作为地标，帮助人们在城市中找到方向。此外，它还能成为一个装饰元素，提升整个空间的美感，营造出一种吸引人的气氛。
 
 </td>
 </tr>
@@ -398,7 +398,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 **user**: 现场发生了什么？
 
-**moxin**: 图中是一个穿着尿布的小女孩，她坐在一堆毛绒玩具上。这些玩具包括泰迪熊和填充动物，它们被摆放在一起，占据了整个画面。女孩似乎正全神贯注地看着这些玩具，可能是在玩耍或看着它们。
+**metabody**: 图中是一个穿着尿布的小女孩，她坐在一堆毛绒玩具上。这些玩具包括泰迪熊和填充动物，它们被摆放在一起，占据了整个画面。女孩似乎正全神贯注地看着这些玩具，可能是在玩耍或看着它们。
 
 </td>
 </tr>
@@ -411,7 +411,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 
 **user**: 描述下列图像。
 
-**moxin**: 图中是一张摆满各种食物和饮料的餐桌，桌上有几个碗、杯子和蛋糕。其中一个碗里盛着一束鲜花，为整个场景增添了一丝自然之美。除了食物和饮料，桌子上还摆放着一些餐具，如叉子、刀子和勺子等。桌上还放着一个花瓶，为餐桌增添了一丝优雅气息。在背景中，可以看到一个人，可能正在享受他们的食物或与他人交谈。
+**metabody**: 图中是一张摆满各种食物和饮料的餐桌，桌上有几个碗、杯子和蛋糕。其中一个碗里盛着一束鲜花，为整个场景增添了一丝自然之美。除了食物和饮料，桌子上还摆放着一些餐具，如叉子、刀子和勺子等。桌上还放着一个花瓶，为餐桌增添了一丝优雅气息。在背景中，可以看到一个人，可能正在享受他们的食物或与他人交谈。
 
 </td>
 </tr>
@@ -442,7 +442,7 @@ python -m train.vla_train --task libero_spatial --epochs 25 --proprio_drop_rate 
 python -m test.lang_bench --ckpt_name sft02.pth --show_responses
 ```
 
-| 指标 | MoXin SFT (270M) |
+| 指标 | MetaBody SFT (270M) |
 |---|---|
 | Perplexity ↓ | 147.36 |
 | Avg Length | 138.7 |
@@ -494,7 +494,7 @@ python -m test.vlm_bench --ckpt_name sft_vlm.pth --num_samples 50 --show_respons
 
 | 模型 | 参数量 | 成功率 | 硬件 |
 |---|---|---|---|
-| **MoXin VLA** | **292M** | **70%** | **1× A100** |
+| **MetaBody VLA** | **292M** | **70%** | **1× A100** |
 | SmolVLA | 450M | 90% | 1× consumer GPU |
 | OpenVLA | 7B | 96% | 8× A100 |
 | π₀.₅ | 3B | 97% | 8× H100 |
@@ -513,7 +513,7 @@ VLA 推理参数：
 ```bash
 # LLM
 python -m test.sft_test                                    # SFT 对话
-python -m test.lora_test --lora_path out/moxin-lora.pt     # LoRA 对话
+python -m test.lora_test --lora_path out/metabody-lora.pt     # LoRA 对话
 
 # VLM
 python -m test.vlm_sft_test                                # VLM 看图对话
