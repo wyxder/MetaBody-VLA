@@ -1,0 +1,10 @@
+dataset/data/*
+!dataset/data/.gitkeep
+out/*
+!out/.gitkeep
+__pycache__/
+*.pyc
+.idea
+.vscode.pytest_cache/
+.codeartsdoer/
+.security/
