@@ -22,7 +22,6 @@
 ![License](assets/badges/license.svg)
 
 <img width="2418" height="1338" alt="image" src="https://github.com/user-attachments/assets/758f0f0f-ca88-40df-bfa4-2565406580ce" />
-<img width="2119" height="1136" alt="image" src="https://github.com/user-attachments/assets/1d0c0737-61d0-45aa-96f4-a17f6d1aad2b" />
 MetaBody（元躯）是一个**完全从零构建**的中文大语言模型（LLM）、多模态视觉语言模型（VLM）与视觉语言动作模型（VLA）项目。
 它覆盖 **Tokenizer 训练 → 语言模型预训练 → 多阶段 SFT → LoRA 微调 → 图文多模态扩展 → 机器人端到端操控** 的完整技术链路，
 并提供 Flask + SSE 的 WebUI 交互界面。
