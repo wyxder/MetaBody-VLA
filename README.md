@@ -267,7 +267,40 @@ MetaBody-VLA/
 | 训练策略 | 预训练阶段冻结 CLIP 与 LLM 主体，仅训练 VisionProj（实际代码额外解冻最后 2 层，详见评估章节）；SFT 阶段全参数微调（CLIP 除外） |
 | 推理能力 | 单图图文问答、图像描述、视觉推理，支持 SSE 流式输出 |
 
+**VLM 图文对话效果示例：**
+
+<table>
+<tr>
+<td width="160"><img src="assets/demo_vlm_0.jpg" width="160" alt="VLM 示例：苹果"></td>
+<td>当这个人盯着苹果时，他可能在想些什么呢？</td>
+</tr>
+<tr>
+<td width="160"><img src="assets/demo_vlm_beach.jpg" width="160" alt="VLM 示例：海滩"></td>
+<td>写一个详细的描述给定的图像。</td>
+</tr>
+<tr>
+<td width="160"><img src="assets/demo_vlm_2.jpg" width="160" alt="VLM 示例：滑板"></td>
+<td>在这个滑板场景中可能会出现什么问题？</td>
+</tr>
+<tr>
+<td width="160"><img src="assets/demo_vlm_5.jpg" width="160" alt="VLM 示例：时钟"></td>
+<td>在这样的环境下放个钟有什么用？</td>
+</tr>
+<tr>
+<td width="160"><img src="assets/demo_vlm_7.jpg" width="160" alt="VLM 示例：玩具"></td>
+<td>现场发生了什么？</td>
+</tr>
+<tr>
+<td width="160"><img src="assets/demo_vlm_8.jpg" width="160" alt="VLM 示例：餐桌"></td>
+<td>描述下列图像。</td>
+</tr>
+</table>
+
 #### 4️⃣ VLA（视觉语言动作模型，约 292M 参数）
+
+<p align="center">
+  <img src="assets/vla_architecture.png" width="600" alt="VLA 架构图">
+</p>
 
 ```text
 多帧图像 + 文本指令 + 本体感觉（proprio）
@@ -309,6 +342,19 @@ Flow Matching 采样（10 步二阶 ODE + CFG guidance）
 - EMA（默认衰减 0.999）平滑最终权重。
 - 保存 `vla_{task}.pth` 与 `norm_stats_{task}.pt`（动作/本体感觉均值方差）。
 
+**VLA 机器人操控效果：**
+
+<table>
+<tr>
+<td width="340"><img src="assets/vla_lift.gif" width="320" alt="VLA Lift 单任务"></td>
+<td width="340"><img src="assets/vla_libero.gif" width="320" alt="VLA LIBERO-Spatial 多任务"></td>
+</tr>
+<tr>
+<td align="center"><b>Lift — 单任务 (100%)</b></td>
+<td align="center"><b>LIBERO-Spatial — 多任务 (70%)</b></td>
+</tr>
+</table>
+
 #### 5️⃣ LoRA（低秩适配）
 
 | 能力 | 实现 |
@@ -321,6 +367,10 @@ Flow Matching 采样（10 步二阶 ODE + CFG guidance）
 | 兼容校验 | 加载时校验 rank，alpha 不一致时告警 |
 
 ### 🏋️ 二、训练体系
+
+<p align="center">
+  <img src="assets/train_pipeline.png" width="600" alt="训练流程图">
+</p>
 
 `train/base_trainer.py` 提供统一训练基础设施：
 
@@ -448,6 +498,10 @@ flowchart LR
 ```
 
 ### 🌐 八、WebUI 交互流程
+
+<p align="center">
+  <img src="assets/demo_webui.gif" width="640" alt="WebUI 对话演示">
+</p>
 
 ```text
 浏览器加载页面
