@@ -1,4 +1,6 @@
 ## 📋 项目简介
+<img width="2418" height="1338" alt="image" src="https://github.com/user-attachments/assets/758f0f0f-ca88-40df-bfa4-2565406580ce" />
+<img width="2119" height="1136" alt="image" src="https://github.com/user-attachments/assets/1d0c0737-61d0-45aa-96f4-a17f6d1aad2b" />
 
 ![LLM](assets/badges/llm.svg)
 ![VLM](assets/badges/vlm.svg)
