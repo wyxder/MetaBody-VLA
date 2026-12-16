@@ -26,6 +26,7 @@ MetaBody（元躯）是一个完全从0构建的中文大语言模型（LLM）�
 并提供 Flask + SSE 的 WebUI 交互界面。
 
 <img width="2418" height="1338" alt="image" src="https://github.com/user-attachments/assets/758f0f0f-ca88-40df-bfa4-2565406580ce" />
+
 | 项目档案 | 内容 |
 |---|---|
 | 项目名称 | MetaBody（元躯） |
